@@ -5,12 +5,8 @@ const sound = new Soundscape();
 const atmosphere = new Atmosphere(document.getElementById('atmosphere-canvas'));
 
 const body = document.body;
-const titleGate = document.getElementById('title-gate');
-const enterSoundBtn = document.getElementById('enter-sound-btn');
-const enterSilentBtn = document.getElementById('enter-silent-btn');
 const soundToggleBtn = document.getElementById('sound-toggle');
-const soundToggleLabel = document.getElementById('sound-toggle-label');
-const bands = Array.from(document.querySelectorAll('.band'));
+const bands = Array.from(document.querySelectorAll('.band, .opener-black'));
 const crimsonOverlay = document.getElementById('crimson-pulse');
 const newspaper = document.getElementById('newspaper');
 const gunshotWord = document.getElementById('gunshot-word');
@@ -22,24 +18,7 @@ const firedEffects = new Set();
 
 function syncSoundUI(isOn) {
   soundToggleBtn.setAttribute('aria-pressed', String(isOn));
-  soundToggleLabel.textContent = isOn ? 'SOUND: ON' : 'SOUND: OFF';
 }
-
-async function enterStory(withSound) {
-  titleGate.classList.add('is-dismissed');
-  body.classList.remove('is-locked');
-  setActiveScene(1);
-
-  if (withSound) {
-    await sound.enable();
-    syncSoundUI(true);
-  } else {
-    syncSoundUI(false);
-  }
-}
-
-enterSoundBtn.addEventListener('click', () => enterStory(true));
-enterSilentBtn.addEventListener('click', () => enterStory(false));
 
 soundToggleBtn.addEventListener('click', async () => {
   if (sound.enabled) {
@@ -48,6 +27,8 @@ soundToggleBtn.addEventListener('click', async () => {
   } else {
     await sound.enable();
     syncSoundUI(true);
+    // Start with Sochi Station atmosphere if still on the black opener
+    sound.setScene(activeScene || 1);
   }
 });
 
@@ -59,7 +40,8 @@ function setActiveScene(sceneNum) {
   if (sceneNum < 6) body.classList.remove('is-blurred');
   if (sceneNum < 7) crimsonOverlay.classList.remove('is-bleeding');
 
-  sound.setScene(sceneNum);
+  const audioScene = sceneNum === 0 ? 1 : sceneNum;
+  sound.setScene(audioScene);
   atmosphere.setScene(sceneNum);
 }
 
@@ -109,7 +91,7 @@ const effectObserver = new IntersectionObserver(
       }
 
       if (effect === 'crows-swell') {
-        sound.startCrows(1600, 0.14);
+        sound.startCrows(1600, 0.15);
       }
 
       if (effect === 'chess-clack' && !firedEffects.has('chess-clack')) {
@@ -175,5 +157,5 @@ replayBtn.addEventListener('click', () => {
   gunshotWord.classList.remove('is-visible');
   newspaper.classList.remove('is-torn');
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  setActiveScene(1);
+  setActiveScene(0);
 });

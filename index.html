@@ -13,7 +13,7 @@
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="is-locked" data-active-scene="1">
+<body data-active-scene="0">
 
   <svg class="svg-defs" aria-hidden="true">
     <defs>
@@ -24,24 +24,20 @@
     </defs>
   </svg>
 
-  <!-- Naked Ink Cover (Zero Boxes, Zero Rectangles) -->
-  <div id="title-gate" class="cover" role="dialog" aria-modal="true" aria-labelledby="cover-title">
-    <div class="cover-art" aria-hidden="true">
-      <img src="assets/ch1-station.jpg" alt="" />
-    </div>
-    <div class="cover-inner">
-      <h1 id="cover-title" class="cover-title">SOLDIER’S<br />RETURN</h1>
-      <div class="cover-actions">
-        <button id="enter-sound-btn" class="cover-link" type="button">Begin with sound</button>
-        <span class="cover-sep" aria-hidden="true">/</span>
-        <button id="enter-silent-btn" class="cover-link cover-link--muted" type="button">Mute</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Bare text-only sound toggle (no rectangle) -->
-  <button id="sound-toggle" class="mute-btn" type="button" aria-pressed="false" aria-label="Toggle sound">
-    <span id="sound-toggle-label">sound off</span>
+  <!-- Minimalist Sound Icon Toggle (Top Right — Click to Enable/Disable Sound) -->
+  <button id="sound-toggle" class="sound-icon-btn" type="button" aria-pressed="false" aria-label="Toggle sound">
+    <!-- Sound ON icon -->
+    <svg class="icon-sound-on" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+    </svg>
+    <!-- Sound OFF icon -->
+    <svg class="icon-sound-off" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <line x1="22" y1="9" x2="16" y2="15" />
+      <line x1="16" y1="9" x2="22" y2="15" />
+    </svg>
   </button>
 
   <canvas id="atmosphere-canvas" class="atmosphere-canvas" aria-hidden="true"></canvas>
@@ -49,8 +45,19 @@
   <div id="crimson-pulse" class="crimson-overlay" aria-hidden="true"></div>
   <div id="blackout-curtain" class="blackout-curtain" aria-hidden="true"></div>
 
-  <!-- Continuous Photo-Manipulation Ink Scroll -->
+  <!-- Continuous Ink Scroll -->
   <main id="story" class="story">
+
+    <!-- ==================== OPENING BLACK SCREEN (SCROLL + ARROW ONLY) ==================== -->
+    <section id="scene-0" class="opener-black" data-scene="0" aria-label="Start">
+      <div class="opener-scroll-cue">
+        <span class="opener-scroll-word">SCROLL</span>
+        <svg class="opener-arrow" viewBox="0 0 24 36" width="22" height="34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="2" x2="12" y2="30" />
+          <polyline points="5 24 12 31 19 24" />
+        </svg>
+      </div>
+    </section>
 
     <!-- ==================== CHAPTER 1: SOCHI STATION ==================== -->
     <section id="scene-1" class="band band--paper" data-scene="1">
@@ -132,7 +139,7 @@
           <p>I asked the driver to turn up the radio. He told me we were only a minute or two away, so there was no point.</p>
         </div>
         <div class="ink-vignette ink-vignette--tall ink-vignette--right reveal">
-          <img class="ink-dissolve ink-dissolve--crows" src="assets/ch2-crows.jpg" alt="" />
+          <img class="ink-dissolve" src="assets/ch2-crows.jpg" alt="" />
         </div>
       </div>
     </section>

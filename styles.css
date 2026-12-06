@@ -28,7 +28,7 @@
 }
 
 html {
-  background: var(--paper);
+  background: #000;
   color: var(--ink);
   scroll-behavior: smooth;
   font-size: 16px;
@@ -36,17 +36,12 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: #000;
   color: var(--ink);
   font-family: var(--font-body);
   line-height: 1.82;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-}
-
-body.is-locked {
-  overflow: hidden;
-  height: 100vh;
 }
 
 .svg-defs {
@@ -56,65 +51,69 @@ body.is-locked {
   pointer-events: none;
 }
 
-/* ---------- Naked Opening Cover (Zero Rectangles) ---------- */
-.cover {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: var(--paper);
+/* ---------- Pure Black Opening Screen (SCROLL + Arrow Only) ---------- */
+.opener-black {
+  position: relative;
+  min-height: 100vh;
+  background: #000;
   display: grid;
   place-items: center;
-  transition: opacity 0.9s ease, visibility 0.9s ease;
+  z-index: 12;
 }
 
-.cover.is-dismissed {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.cover-art {
-  position: absolute;
-  inset: 0;
-}
-
-.cover-art img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  mix-blend-mode: multiply;
-  opacity: 0.92;
-  filter: contrast(1.06);
-}
-
-.cover-inner {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 1000px;
-  padding: 2rem clamp(2rem, 8vw, 6.5rem);
+.opener-scroll-cue {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-}
-
-.cover-title {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(3.8rem, 10.5vw, 8rem);
-  line-height: 0.9;
-  letter-spacing: 0.04em;
-  color: #f3efe6;
-  margin: 0 0 2.2rem;
-  text-transform: uppercase;
-  text-shadow: 0 8px 36px rgba(0, 0, 0, 0.8);
-}
-
-.cover-actions {
-  display: inline-flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 1.1rem;
+  color: #e6e2d8;
+  opacity: 0.85;
 }
+
+.opener-scroll-word {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.42em;
+  padding-left: 0.42em;
+}
+
+.opener-arrow {
+  animation: arrow-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes arrow-breathe {
+  0%, 100% { transform: translateY(0); opacity: 0.55; }
+  50% { transform: translateY(9px); opacity: 1; }
+}
+
+/* ---------- Minimal Sound Logo Toggle (Top Right) ---------- */
+.sound-icon-btn {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.7rem;
+  z-index: 80;
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0.4rem;
+  color: #e6e2d8;
+  mix-blend-mode: difference;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  opacity: 0.82;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.sound-icon-btn:hover {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.sound-icon-btn[aria-pressed="false"] .icon-sound-on { display: none; }
+.sound-icon-btn[aria-pressed="true"] .icon-sound-off { display: none; }
+
+body.is-blackout .sound-icon-btn { opacity: 0; pointer-events: none; }
 
 .cover-link {
   appearance: none;
@@ -127,47 +126,7 @@ body.is-locked {
   font-size: 1.25rem;
   cursor: pointer;
   border-bottom: 1px solid rgba(242, 238, 229, 0.55);
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
-  transition: border-color 0.25s ease, opacity 0.25s ease;
 }
-
-.cover-link:hover,
-.cover-link:focus-visible {
-  border-bottom-color: #fff;
-  outline: none;
-}
-
-.cover-link--muted {
-  color: #c2bdb2;
-  border-bottom-color: transparent;
-}
-
-.cover-sep {
-  color: rgba(242, 238, 229, 0.45);
-}
-
-/* ---------- Bare Text Sound Toggle (No Rectangle) ---------- */
-.mute-btn {
-  position: fixed;
-  top: 1.4rem;
-  right: 1.8rem;
-  z-index: 50;
-  appearance: none;
-  background: none;
-  border: none;
-  padding: 0;
-  color: #b7b2a8;
-  mix-blend-mode: difference;
-  font-family: var(--font-story);
-  font-style: italic;
-  font-size: 0.95rem;
-  cursor: pointer;
-  opacity: 0.72;
-  transition: opacity 0.25s ease;
-}
-
-.mute-btn:hover { opacity: 1; }
-body.is-blackout .mute-btn { opacity: 0; pointer-events: none; }
 
 /* ---------- Atmosphere Canvas & Paper Texture ---------- */
 .atmosphere-canvas {
@@ -280,14 +239,14 @@ body.is-blurred .story { filter: blur(4px); }
   min-height: 98vh;
 }
 
-/* Deep vertical overlap so consecutive artworks photo-manipulate into each other */
+/* Clean transitions between plates without awkward image collisions */
 .matte--overlap {
-  margin-top: -22vh;
+  margin-top: 0;
 }
 
 .matte--dark {
-  background: linear-gradient(to bottom, var(--paper) 0%, #090a0c 20%, #090a0c 100%);
-  margin-top: -8vh;
+  background: linear-gradient(to bottom, var(--paper) 0%, #090a0c 16%, #090a0c 100%);
+  margin-top: 0;
 }
 
 .matte-img {
@@ -298,44 +257,56 @@ body.is-blurred .story { filter: blur(4px); }
   object-fit: cover;
   pointer-events: none;
   z-index: 1;
-  /* Soft vertical dissolve so top and bottom edges melt invisibly into the next layer */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  /* Subtle living camera breathing so scenes feel alive like The Boat */
+  animation: living-plate 22s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
-/* Multiply on paper/slate: white watercolor paper becomes 100% transparent! */
+@keyframes living-plate {
+  0%   { transform: scale(1.02) translate3d(0, 0, 0); }
+  50%  { transform: scale(1.06) translate3d(-1.2%, -0.8%, 0); }
+  100% { transform: scale(1.03) translate3d(1%, 0.6%, 0); }
+}
+
+/* Taxi & Bus windows gently rock/drift as if the vehicle is moving */
+#scene-2 .matte-img,
+#scene-6 .matte-img {
+  animation: vehicle-drift 16s ease-in-out infinite alternate;
+}
+
+@keyframes vehicle-drift {
+  0%   { transform: scale(1.05) translate3d(-1.6%, 0.3%, 0) rotate(-0.35deg); }
+  50%  { transform: scale(1.07) translate3d(0.8%, -0.5%, 0) rotate(0.3deg); }
+  100% { transform: scale(1.05) translate3d(1.6%, 0.4%, 0) rotate(-0.25deg); }
+}
+
+/* Forest canopy slowly rotates/sways overhead */
+#scene-7 .matte-img {
+  animation: canopy-sway 26s ease-in-out infinite alternate;
+}
+
+@keyframes canopy-sway {
+  0%   { transform: scale(1.06) rotate(-1.2deg); }
+  100% { transform: scale(1.11) rotate(1.4deg); }
+}
+
+/* Multiply on paper/slate: white watercolor paper becomes transparent cleanly */
 .matte-img--multiply {
   mix-blend-mode: multiply;
-  opacity: 0.94;
+  opacity: 0.96;
   filter: contrast(1.06);
 }
 
-/* Offset focal composition so the subject sits cleanly on one side while text breathes on the other */
-.matte-img--right-shift {
-  object-position: 75% center;
-  opacity: 0.88;
-}
-
-.matte-img--left-shift {
-  object-position: 22% center;
-  opacity: 0.85;
-}
-
-/* Dark-scene photographic ink blending */
 .matte-img--screen-dark {
-  opacity: 0.9;
+  opacity: 0.94;
   object-position: center center;
 }
 
 .matte-img--soft-dark {
-  opacity: 0.82;
-  filter: contrast(1.05) brightness(0.84);
-}
-
-.matte-img--crows {
-  opacity: 0.72;
-  mix-blend-mode: luminosity;
-  filter: contrast(1.18) brightness(0.75);
+  opacity: 0.92;
+  filter: contrast(1.04) brightness(0.92);
 }
 
 /* ==========================================================================
@@ -427,25 +398,39 @@ body.is-blurred .story { filter: blur(4px); }
   display: block;
   width: 100%;
   height: auto;
+  animation: vignette-float 11s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes vignette-float {
+  0%   { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-7px) scale(1.02); }
 }
 
 .ink-multiply {
   mix-blend-mode: multiply;
-  filter: contrast(1.08);
-  -webkit-mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 54%, transparent 96%);
-  mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 54%, transparent 96%);
+  filter: contrast(1.06);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-composite: intersect;
 }
 
 .ink-dissolve {
-  opacity: 0.88;
-  filter: contrast(1.06) brightness(0.88);
-  -webkit-mask-image: radial-gradient(ellipse 74% 72% at 50% 50%, #000 44%, transparent 96%);
-  mask-image: radial-gradient(ellipse 74% 72% at 50% 50%, #000 44%, transparent 96%);
-}
-
-.ink-dissolve--crows {
-  mix-blend-mode: luminosity;
-  opacity: 0.78;
+  opacity: 0.95;
+  filter: contrast(1.04) brightness(0.95);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-composite: intersect;
 }
 
 @media (max-width: 820px) {
@@ -737,7 +722,10 @@ body.show-colophon .colophon {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal,
-  .story.scroll-fallback .reveal {
+  .story.scroll-fallback .reveal,
+  .matte-img,
+  .ink-vignette img,
+  .opener-arrow {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
