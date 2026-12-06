@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soldier’s Return</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-locked" data-active-scene="1">
+
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <filter id="paper-grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="4" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Naked Ink Cover (Zero Boxes, Zero Rectangles) -->
+  <div id="title-gate" class="cover" role="dialog" aria-modal="true" aria-labelledby="cover-title">
+    <div class="cover-art" aria-hidden="true">
+      <img src="assets/ch1-station.jpg" alt="" />
+    </div>
+    <div class="cover-inner">
+      <h1 id="cover-title" class="cover-title">SOLDIER’S<br />RETURN</h1>
+      <div class="cover-actions">
+        <button id="enter-sound-btn" class="cover-link" type="button">Begin with sound</button>
+        <span class="cover-sep" aria-hidden="true">/</span>
+        <button id="enter-silent-btn" class="cover-link cover-link--muted" type="button">Mute</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bare text-only sound toggle (no rectangle) -->
+  <button id="sound-toggle" class="mute-btn" type="button" aria-pressed="false" aria-label="Toggle sound">
+    <span id="sound-toggle-label">sound off</span>
+  </button>
+
+  <canvas id="atmosphere-canvas" class="atmosphere-canvas" aria-hidden="true"></canvas>
+  <div class="paper-texture" aria-hidden="true"></div>
+  <div id="crimson-pulse" class="crimson-overlay" aria-hidden="true"></div>
+  <div id="blackout-curtain" class="blackout-curtain" aria-hidden="true"></div>
+
+  <!-- Continuous Photo-Manipulation Ink Scroll -->
+  <main id="story" class="story">
+
+    <!-- ==================== CHAPTER 1: SOCHI STATION ==================== -->
+    <section id="scene-1" class="band band--paper" data-scene="1">
+      <!-- Plate 1A: Station full-bleed -->
+      <div class="matte matte--tall">
+        <img class="matte-img matte-img--multiply" src="assets/ch1-station.jpg" alt="" />
+        <div class="prose prose--light prose--top-left reveal">
+          <p>The train pulled into Sochi.</p>
+        </div>
+        <div class="prose prose--light prose--mid-left reveal">
+          <p>I stepped onto the platform with the rest of my comrades, the heavy thud of our military boots blending into the clamor of disembarking passengers.</p>
+        </div>
+      </div>
+
+      <!-- Medium melted vignette: Boots tucked on the right, naked text on the left -->
+      <div class="ink-scene ink-scene--paper">
+        <div class="ink-vignette ink-vignette--medium ink-vignette--right reveal">
+          <img class="ink-multiply" src="assets/ch1-boots.jpg" alt="" />
+        </div>
+        <div class="prose prose--dark prose--left reveal">
+          <p>It was the first time I had seen the station in ten years. We had been conscripted and shipped out from this very place when I was still in my twenties. There had been more of us then than were standing here today.</p>
+          <p>The station had grown much larger, yet it was just as loud as I had left it. It was one of the few times since my conscription that I had seen so many children—parents hurrying after them across the concourse—while a few young men stood smoking in a corner.</p>
+        </div>
+      </div>
+
+      <!-- Quiet negative-space dialogue directly on aged paper -->
+      <div class="open-space open-space--paper">
+        <p class="prose prose--dark prose--left reveal">I asked one of them for a cigarette and stood beside him. He lit it and handed it over. Noticing my uniform, he spoke:</p>
+        <p class="voice voice--dark voice--left reveal">“The guys my age were drafted two months ago. I’m the only breadwinner in my family, so I stayed behind. It must be hard out there.”</p>
+        <p class="voice voice--dark voice--right reveal">“It is. Not because of the drills, or the battles, or the strict protocols. It’s the distance.”</p>
+        <p class="voice voice--dark voice--right reveal">“I haven’t seen this city or its people in years. Everyone here must have changed.”</p>
+      </div>
+
+      <!-- Plate 1C: Dissolves straight into black cigarette smoke -->
+      <div class="matte matte--dark matte--tall beat--trigger" data-effect="blood-taste">
+        <img class="matte-img matte-img--screen-dark" src="assets/ch1-cigarette.jpg" alt="" />
+        <div class="prose prose--light prose--top-left reveal">
+          <p>I took a drag. It tasted terrible—<em class="crimson-word">like there was blood in my mouth.</em></p>
+        </div>
+        <div class="prose prose--light prose--mid-right reveal">
+          <p>I stubbed it out quickly. The young man noticed and joked:</p>
+          <p class="voice-inline">“Maybe the cigarettes changed too.”</p>
+          <p class="voice-inline">“We smoked out there as well—constantly. But the barracks only stocked the cheap kind. Maybe it ruined my taste.”</p>
+        </div>
+        <div class="prose prose--light prose--bottom-left reveal">
+          <p>A voice called out. The officer-in-charge stood by the station doors, reading our names one by one so each of us could board a taxi to headquarters.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 2: THE ROAD ==================== -->
+    <section id="scene-2" class="band band--dusk" data-scene="2">
+      <!-- Plate 2A: Taxi window bleeding seamlessly out of cigarette smoke -->
+      <div class="matte matte--overlap matte--tall">
+        <img class="matte-img matte-img--soft-dark" src="assets/ch2-taxi.jpg" alt="" />
+        <div class="prose prose--light prose--top-left reveal">
+          <p>On the way to headquarters, I spent the whole ride looking out the window.</p>
+        </div>
+        <div class="prose prose--light prose--bottom-left reveal">
+          <p>We crossed the river. Families sat along the banks; lovers were clipping padlocks to the railing, just as we used to in our youth.</p>
+        </div>
+      </div>
+
+      <!-- Small intimate spot vignette: Padlocks melted into the dusk -->
+      <div class="ink-scene ink-scene--dusk">
+        <div class="ink-vignette ink-vignette--small ink-vignette--left reveal">
+          <img class="ink-dissolve" src="assets/ch2-padlocks.jpg" alt="" />
+        </div>
+        <div class="prose prose--light prose--right reveal">
+          <p>Next we passed <em>Restoran Karat</em>—where I had held my law school graduation dinner, where my parents and uncles had come in from the village, and where I had first met my wife.</p>
+        </div>
+      </div>
+
+      <!-- Medium vertical vignette: Pines & Crows rising on the right -->
+      <div class="ink-scene ink-scene--dusk beat--trigger" data-effect="crows-swell">
+        <div class="prose prose--light prose--left reveal">
+          <p>Then we passed the forest. A shiver ran through me. I didn’t want to look in there.</p>
+          <p>Still, I noticed people enjoying themselves nearby. The streets were spotless—I spotted several street sweepers through the glass—yet the cawing of crows was so loud you could barely hear anything else.</p>
+          <p>I asked the driver to turn up the radio. He told me we were only a minute or two away, so there was no point.</p>
+        </div>
+        <div class="ink-vignette ink-vignette--tall ink-vignette--right reveal">
+          <img class="ink-dissolve ink-dissolve--crows" src="assets/ch2-crows.jpg" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 3: HEADQUARTERS ==================== -->
+    <section id="scene-3" class="band band--slate" data-scene="3">
+      <!-- Plate 3A: Cold silent HQ hall -->
+      <div class="matte matte--tall">
+        <img class="matte-img matte-img--multiply" src="assets/ch3-hq.jpg" alt="" />
+        <div class="prose prose--light prose--top-left reveal">
+          <p>I stepped inside the headquarters. Soldiers were moving everywhere, yet the place was strangely silent.</p>
+        </div>
+        <div class="prose prose--light prose--bottom-left reveal">
+          <p>I felt cold, so I sat away from the open gate. A few minutes later, I heard someone calling my name. Even though I answered, he kept calling—maybe because I was sitting too far from the desk. I walked over.</p>
+        </div>
+      </div>
+
+      <!-- Medium vertical vignette: Officer's hand melted into the slate paper -->
+      <div class="ink-scene ink-scene--slate">
+        <div class="ink-vignette ink-vignette--tall ink-vignette--left reveal">
+          <img class="ink-multiply" src="assets/ch3-officer.jpg" alt="" />
+        </div>
+        <div class="prose prose--dark prose--right reveal">
+          <p>I stood before the officer. His face looked familiar, though I couldn’t place him.</p>
+          <p class="voice-inline">“Sign here. And here as well.”</p>
+          <p class="voice-inline">“All right.”</p>
+          <p class="haunting-line">“Your service is finished.<br />You can rest now, sir.”</p>
+          <p>He called the next name, and I walked away without asking for his name or service number.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 4: CHESS IN THE PARK ==================== -->
+    <section id="scene-4" class="band band--paper" data-scene="4">
+      <!-- Plate 4A: Misty autumn park -->
+      <div class="matte matte--tall">
+        <img class="matte-img matte-img--multiply" src="assets/ch4-park.jpg" alt="" />
+        <div class="prose prose--light prose--top-left reveal">
+          <p>I knew the bus wouldn’t arrive until evening, so I wandered into a nearby park.</p>
+        </div>
+        <div class="prose prose--dark prose--bottom-right reveal">
+          <p>A few young men were playing chess, and I stopped to watch. One of them invited me to a game.</p>
+        </div>
+      </div>
+
+      <!-- Small intimate spot vignette: Knocked-over chess pawns melted into paper -->
+      <div class="ink-scene ink-scene--paper beat--trigger" data-effect="chess-clack">
+        <div class="prose prose--dark prose--left reveal">
+          <p class="memory-blur">I remember winning, though I can’t remember how I moved the pieces.</p>
+          <p>All I remember is the boy across from me sacrificing his pawns recklessly. When I asked him why, he told me it was a new style that had recently caught on.</p>
+        </div>
+        <div class="ink-vignette ink-vignette--small ink-vignette--right reveal">
+          <img class="ink-multiply" src="assets/ch4-chess.jpg" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 5: THE CAFÉ & NEWSPAPER ==================== -->
+    <section id="scene-5" class="band band--paper-warm" data-scene="5">
+      <!-- Full-bleed dim Sochi café -->
+      <div class="matte matte--tall">
+        <img class="matte-img matte-img--multiply" src="assets/ch5-cafe.jpg" alt="" />
+        <div class="prose prose--light prose--top-left reveal">
+          <p>I said goodbye to the boys and walked into a café to order a cup of coffee. I hadn’t tasted coffee in years—at the front, all they ever served was black tea.</p>
+        </div>
+      </div>
+
+      <!-- Small isolated ink spot-illustration: Steaming coffee cup melted directly onto warm paper -->
+      <div class="ink-scene ink-scene--paper">
+        <div class="prose prose--dark prose--left reveal">
+          <p>After the first cup, a shiver ran through my body. The taste that had carried me through all my years of university flooded back. I went up to the owner and praised it so warmly that my enthusiasm took him by surprise.</p>
+        </div>
+        <div class="ink-vignette ink-vignette--small ink-vignette--right reveal">
+          <img class="ink-multiply" src="assets/ch5-coffee.jpg" alt="" />
+        </div>
+      </div>
+
+      <div class="newspaper-stage">
+        <p class="stage-note reveal">Afterward, I picked up a newspaper.</p>
+
+        <div id="newspaper" class="newspaper reveal" role="button" tabindex="0" aria-label="Tear the newspaper in half">
+          <div class="newspaper-half newspaper-half--left">
+            <div class="paper-masthead">THE DAILY CHRONICLE · SOCHI</div>
+            <div class="paper-rule"></div>
+            <h3 class="paper-headline">RUSSIA DEFEATED AT<br />THE EASTERN LINE</h3>
+            <p class="paper-sub">Heavy casualties reported across the forest sector as units fail to hold the final ridge…</p>
+          </div>
+          <div class="newspaper-half newspaper-half--right" aria-hidden="true">
+            <div class="paper-masthead">THE DAILY CHRONICLE · SOCHI</div>
+            <div class="paper-rule"></div>
+            <h3 class="paper-headline">RUSSIA DEFEATED AT<br />THE EASTERN LINE</h3>
+            <p class="paper-sub">Heavy casualties reported across the forest sector as units fail to hold the final ridge…</p>
+          </div>
+          <span class="paper-prompt" id="paper-prompt">click to tear</span>
+        </div>
+
+        <p class="prose prose--dark prose--center reveal">The moment I read it, I tore the paper in half. I knew it had to be some cheap tabloid—because that battle had been my very last before coming home, and we had won it decisively.</p>
+        <p class="prose prose--dark prose--right reveal">I told the café owner as much. He only smiled and said he kept it around for his wife, who liked reading celebrity gossip.</p>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 6: THE BUS & THE HOUSE ==================== -->
+    <section id="scene-6" class="band band--night" data-scene="6">
+      <!-- Full-bleed evening bus window -->
+      <div class="matte matte--tall">
+        <img class="matte-img matte-img--soft-dark" src="assets/ch6-bus.jpg" alt="" />
+        <div class="prose prose--light prose--top-left reveal">
+          <p>The bus arrived. I climbed aboard and took a seat at the very back, resting my forehead against the glass.</p>
+        </div>
+        <div class="prose prose--light prose--mid-left reveal">
+          <p>I remembered sitting with my wife and daughter at the dinner table. On the day we said goodbye, my daughter was seven—she must be getting ready for university now.</p>
+        </div>
+        <div class="prose prose--light prose--bottom-left reveal">
+          <p>Whenever I called from the barracks, she talked endlessly about her days, about how she was always writing about me in the school paper. She had asked if she could introduce me to her best friend when I got back.</p>
+        </div>
+      </div>
+
+      <!-- Tall vertical melted vignette: Twilight house doorway & torn uniform -->
+      <div class="ink-scene ink-scene--night beat--trigger" data-effect="tinnitus-build">
+        <div class="prose prose--light prose--left reveal">
+          <p>The bus stopped and everyone filed out. I walked toward my house, struggling a little to get my bearings—so many of the houses had changed.</p>
+          <p>When I was still a few dozen meters away, I saw him: the same officer who had handed me the papers to sign that morning.</p>
+          <p>My wife and daughter stepped out the front door. Seconds later, both of them broke down crying as the officer held out a torn uniform.</p>
+        </div>
+        <div class="ink-vignette ink-vignette--tall ink-vignette--right reveal">
+          <img class="ink-dissolve" src="assets/ch6-house.jpg" alt="" />
+        </div>
+      </div>
+
+      <!-- Small intimate spot vignette: Empty torn sleeve -->
+      <div class="ink-scene ink-scene--night">
+        <div class="ink-vignette ink-vignette--small ink-vignette--left reveal">
+          <img class="ink-dissolve" src="assets/ch6-sleeve.jpg" alt="" />
+        </div>
+        <div class="prose prose--light prose--right reveal">
+          <p>I shouted again and again to call out to them, but no sound left my throat. I tried to wave my hand, but I couldn’t move it.</p>
+          <p class="dread-line">I looked down at my arm.</p>
+          <p class="dread-line">It wasn’t there. There was nothing there at all.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 7: THE FOREST ==================== -->
+    <section id="scene-7" class="band band--abyss" data-scene="7">
+      <!-- Full-bleed forest canopy & circling crows with subtle crimson bleed -->
+      <div class="matte matte--tall beat--trigger" data-effect="forest-wake">
+        <img class="matte-img matte-img--screen-dark" src="assets/ch7-forest.jpg" alt="" />
+        <div class="prose prose--light prose--top-left reveal">
+          <p class="finale-line">My vision began to blur.</p>
+          <p class="finale-line">Seconds later, the bad taste of the cigarette returned—no, <em class="crimson-word">the taste of blood.</em></p>
+        </div>
+        <div class="prose prose--light prose--bottom-right reveal">
+          <p>I opened my eyes to crows circling overhead in the middle of a forest. I shifted my gaze toward my arm and saw blood pouring endlessly from the severed stump.</p>
+        </div>
+      </div>
+
+      <div class="dread-space">
+        <p class="stage-note stage-note--dark reveal">A soldier noticed me move and shouted:</p>
+        <p class="shout-line reveal">“Sir—another one’s alive.”</p>
+        <p class="order-line reveal">“Kill him.”</p>
+      </div>
+
+      <div id="gunshot-trigger" class="gunshot-stage" data-effect="gunshot">
+        <p id="gunshot-word" class="gunshot-word">A gunshot.</p>
+      </div>
+
+      <footer id="colophon" class="colophon" aria-live="polite">
+        <p class="colophon-title">SOLDIER’S RETURN</p>
+        <button id="replay-btn" class="cover-link" type="button">Read again</button>
+      </footer>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

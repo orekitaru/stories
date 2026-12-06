@@ -1,0 +1,757 @@
+/* ==========================================================================
+   Soldier's Return — Seamless Ink Photo-Manipulation Scroll
+   ZERO text rectangles, ZERO borders, ZERO boxed cards.
+   Full-bleed overlapping matte-painting plates dissolved into one continuous
+   scroll with naked editorial typography floating directly in the artwork.
+   ========================================================================== */
+
+:root {
+  --paper: #ebe7de;
+  --paper-warm: #e4ddd0;
+  --slate: #cfd4d9;
+  --dusk: #111317;
+  --night: #0b0c0f;
+  --abyss: #050608;
+  --ink: #161513;
+  --ink-light: #efebe2;
+  --crimson: #9e2224;
+
+  --font-display: 'Oswald', Impact, sans-serif;
+  --font-story: 'IM Fell English', Georgia, serif;
+  --font-body: 'Libre Baskerville', Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.82;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.is-locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* ---------- Naked Opening Cover (Zero Rectangles) ---------- */
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  transition: opacity 0.9s ease, visibility 0.9s ease;
+}
+
+.cover.is-dismissed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cover-art {
+  position: absolute;
+  inset: 0;
+}
+
+.cover-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+  filter: contrast(1.06);
+}
+
+.cover-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1000px;
+  padding: 2rem clamp(2rem, 8vw, 6.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cover-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(3.8rem, 10.5vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+  color: #f3efe6;
+  margin: 0 0 2.2rem;
+  text-transform: uppercase;
+  text-shadow: 0 8px 36px rgba(0, 0, 0, 0.8);
+}
+
+.cover-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.cover-link {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  color: #f2eee5;
+  font-family: var(--font-story);
+  font-style: italic;
+  font-size: 1.25rem;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(242, 238, 229, 0.55);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+  transition: border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.cover-link:hover,
+.cover-link:focus-visible {
+  border-bottom-color: #fff;
+  outline: none;
+}
+
+.cover-link--muted {
+  color: #c2bdb2;
+  border-bottom-color: transparent;
+}
+
+.cover-sep {
+  color: rgba(242, 238, 229, 0.45);
+}
+
+/* ---------- Bare Text Sound Toggle (No Rectangle) ---------- */
+.mute-btn {
+  position: fixed;
+  top: 1.4rem;
+  right: 1.8rem;
+  z-index: 50;
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  color: #b7b2a8;
+  mix-blend-mode: difference;
+  font-family: var(--font-story);
+  font-style: italic;
+  font-size: 0.95rem;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 0.25s ease;
+}
+
+.mute-btn:hover { opacity: 1; }
+body.is-blackout .mute-btn { opacity: 0; pointer-events: none; }
+
+/* ---------- Atmosphere Canvas & Paper Texture ---------- */
+.atmosphere-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.paper-texture {
+  position: fixed;
+  inset: -40%;
+  width: 180%;
+  height: 180%;
+  z-index: 30;
+  opacity: 0.05;
+  filter: url(#paper-grain);
+  pointer-events: none;
+}
+
+.crimson-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse 70% 70% at 50% 50%, transparent 32%, rgba(143, 29, 31, 0.58) 100%);
+  transition: opacity 0.8s ease;
+}
+
+.crimson-overlay.is-pulsing { opacity: 0.75; }
+.crimson-overlay.is-bleeding { opacity: 0.92; }
+
+.blackout-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.04s linear;
+}
+
+body.is-blackout .blackout-curtain { opacity: 1; }
+body.is-blurred .story { filter: blur(4px); }
+
+/* ---------- Continuous Tonal Ground Bands ---------- */
+.story {
+  position: relative;
+  z-index: 10;
+  transition: filter 1.4s ease;
+}
+
+.band {
+  position: relative;
+}
+
+.band--paper {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.band--dusk {
+  background: linear-gradient(to bottom, #090a0c 0%, var(--dusk) 18%, var(--dusk) 82%, var(--slate) 100%);
+  color: var(--ink-light);
+}
+
+.band--slate {
+  background: linear-gradient(to bottom, var(--slate) 0%, #c6ccd2 82%, var(--paper) 100%);
+  color: var(--ink);
+}
+
+.band--paper-warm {
+  background: linear-gradient(to bottom, var(--paper) 0%, var(--paper-warm) 45%, #c7bfb0 78%, var(--night) 100%);
+  color: var(--ink);
+}
+
+.band--night {
+  background: linear-gradient(to bottom, var(--night) 0%, #08090c 82%, var(--abyss) 100%);
+  color: var(--ink-light);
+}
+
+.band--abyss {
+  background: var(--abyss);
+  color: var(--ink-light);
+  padding-bottom: 16vh;
+}
+
+/* ==========================================================================
+   Photo-Manipulation Matte Layers (Full-Bleed, Overlapping, Dissolving)
+   Every illustration blends directly into the page & into neighboring art.
+   ========================================================================== */
+.matte {
+  position: relative;
+  width: 100%;
+  min-height: 112vh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 1fr 1fr 1fr;
+  padding: 12vh clamp(1.5rem, 7vw, 6.5rem);
+}
+
+.matte--tall {
+  min-height: 128vh;
+}
+
+.matte--medium {
+  min-height: 98vh;
+}
+
+/* Deep vertical overlap so consecutive artworks photo-manipulate into each other */
+.matte--overlap {
+  margin-top: -22vh;
+}
+
+.matte--dark {
+  background: linear-gradient(to bottom, var(--paper) 0%, #090a0c 20%, #090a0c 100%);
+  margin-top: -8vh;
+}
+
+.matte-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 1;
+  /* Soft vertical dissolve so top and bottom edges melt invisibly into the next layer */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+/* Multiply on paper/slate: white watercolor paper becomes 100% transparent! */
+.matte-img--multiply {
+  mix-blend-mode: multiply;
+  opacity: 0.94;
+  filter: contrast(1.06);
+}
+
+/* Offset focal composition so the subject sits cleanly on one side while text breathes on the other */
+.matte-img--right-shift {
+  object-position: 75% center;
+  opacity: 0.88;
+}
+
+.matte-img--left-shift {
+  object-position: 22% center;
+  opacity: 0.85;
+}
+
+/* Dark-scene photographic ink blending */
+.matte-img--screen-dark {
+  opacity: 0.9;
+  object-position: center center;
+}
+
+.matte-img--soft-dark {
+  opacity: 0.82;
+  filter: contrast(1.05) brightness(0.84);
+}
+
+.matte-img--crows {
+  opacity: 0.72;
+  mix-blend-mode: luminosity;
+  filter: contrast(1.18) brightness(0.75);
+}
+
+/* ==========================================================================
+   Naked Editorial Typography (ZERO Rectangles, ZERO Boxes, ZERO Borders)
+   ========================================================================== */
+.prose {
+  position: relative;
+  z-index: 5;
+  max-width: 470px;
+  font-size: clamp(1.02rem, 1.25vw, 1.18rem);
+  line-height: 1.82;
+  margin: 0;
+}
+
+.prose p {
+  margin: 0 0 1.15rem;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* Dark ink text directly on aged paper — soft invisible paper halo only for contrast */
+.prose--dark {
+  color: #141311;
+  text-shadow:
+    0 0 22px rgba(235, 231, 222, 0.95),
+    0 0 42px rgba(235, 231, 222, 0.85);
+}
+
+/* Pale bone text directly on dark ink washes — soft invisible ink halo */
+.prose--light {
+  color: #f1ede4;
+  text-shadow:
+    0 2px 18px rgba(5, 6, 8, 0.95),
+    0 0 38px rgba(5, 6, 8, 0.85);
+}
+
+/* Positioning inside the 3-row matte composition */
+.prose--top-left    { grid-row: 1; align-self: start;  justify-self: start; }
+.prose--top-right   { grid-row: 1; align-self: start;  justify-self: end;   text-align: right; }
+.prose--mid-left    { grid-row: 2; align-self: center; justify-self: start; }
+.prose--mid-right   { grid-row: 2; align-self: center; justify-self: end;   text-align: right; }
+.prose--bottom-left { grid-row: 3; align-self: end;    justify-self: start; }
+.prose--bottom-right{ grid-row: 3; align-self: end;    justify-self: end;   text-align: right; }
+
+.prose--left   { align-self: flex-start; }
+.prose--right  { align-self: flex-end; text-align: right; }
+.prose--center { align-self: center; text-align: center; max-width: 540px; }
+
+/* ==========================================================================
+   Varied-Scale Melted Ink Vignettes (Small / Medium / Tall — Not All Full BG)
+   Blended directly into the page via multiply & soft radial/edge dissolves.
+   ========================================================================== */
+.ink-scene {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 8vh clamp(1.5rem, 6vw, 4.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  z-index: 5;
+}
+
+.ink-vignette {
+  position: relative;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+/* Small intimate spot-illustration (tucked beside a beat, like The Boat) */
+.ink-vignette--small {
+  width: clamp(220px, 30vw, 360px);
+}
+
+/* Medium narrative illustration */
+.ink-vignette--medium {
+  width: clamp(280px, 44vw, 520px);
+}
+
+/* Tall vertical ink illustration */
+.ink-vignette--tall {
+  width: clamp(260px, 36vw, 430px);
+}
+
+.ink-vignette img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ink-multiply {
+  mix-blend-mode: multiply;
+  filter: contrast(1.08);
+  -webkit-mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 54%, transparent 96%);
+  mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 54%, transparent 96%);
+}
+
+.ink-dissolve {
+  opacity: 0.88;
+  filter: contrast(1.06) brightness(0.88);
+  -webkit-mask-image: radial-gradient(ellipse 74% 72% at 50% 50%, #000 44%, transparent 96%);
+  mask-image: radial-gradient(ellipse 74% 72% at 50% 50%, #000 44%, transparent 96%);
+}
+
+.ink-dissolve--crows {
+  mix-blend-mode: luminosity;
+  opacity: 0.78;
+}
+
+@media (max-width: 820px) {
+  .ink-scene {
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .ink-vignette--small,
+  .ink-vignette--medium,
+  .ink-vignette--tall {
+    width: min(100%, 380px);
+  }
+}
+
+/* Open paper / night breathing spaces between matte plates */
+.open-space {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 12vh clamp(1.5rem, 6vw, 4.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 10vh;
+  position: relative;
+  z-index: 5;
+}
+
+.voice {
+  max-width: 470px;
+  font-family: var(--font-story);
+  font-style: italic;
+  font-size: clamp(1.22rem, 1.65vw, 1.48rem);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.voice--dark  { color: #1a1816; }
+.voice--left  { align-self: flex-start; }
+.voice--right { align-self: flex-end; text-align: right; }
+
+.voice-inline {
+  font-family: var(--font-story);
+  font-style: italic;
+  font-size: 1.16em;
+}
+
+.haunting-line {
+  font-family: var(--font-story);
+  font-style: italic;
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  line-height: 1.28;
+  margin-top: 1.6rem !important;
+  color: #0e0d0c;
+}
+
+.crimson-word {
+  color: var(--crimson);
+  font-style: italic;
+  font-weight: 700;
+}
+
+.stage-note {
+  font-family: var(--font-story);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: #4b4842;
+  margin: 0;
+}
+
+.stage-note--dark {
+  color: #8c8880;
+}
+
+/* ---------- Interactive Newspaper Artifact (Chapter 5) ---------- */
+.newspaper-stage {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 8vh clamp(1.5rem, 6vw, 4rem) 18vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4.5rem;
+  position: relative;
+  z-index: 5;
+}
+
+.newspaper {
+  position: relative;
+  width: min(100%, 490px);
+  cursor: pointer;
+  user-select: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: left;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.25));
+  transition: transform 0.35s ease;
+}
+
+.newspaper:hover:not(.is-torn) {
+  transform: translateY(-2px);
+}
+
+.newspaper-half {
+  background: #dfd7c7;
+  color: #181614;
+  padding: 1.6rem 1.4rem 1.9rem;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(24, 22, 20, 0.2);
+  border-bottom: 1px solid rgba(24, 22, 20, 0.2);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+}
+
+.newspaper-half--left {
+  clip-path: polygon(0 0, 100% 0, 96% 18%, 100% 35%, 95% 55%, 100% 74%, 96% 90%, 100% 100%, 0 100%);
+}
+
+.newspaper-half--right {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 4% 90%, 0 74%, 5% 55%, 0 35%, 4% 18%);
+  margin-left: -1px;
+}
+
+.newspaper-half--left > *,
+.newspaper-half--right > * {
+  width: 200%;
+  box-sizing: border-box;
+}
+
+.newspaper-half--right > * {
+  transform: translateX(-50%);
+}
+
+.paper-masthead {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: #4b463f;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.paper-rule {
+  height: 3px;
+  border-top: 1px solid #262320;
+  border-bottom: 1px solid #262320;
+  margin-bottom: 0.9rem;
+}
+
+.paper-headline {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  line-height: 1.06;
+  text-align: center;
+  margin: 0 0 0.75rem;
+  color: #141210;
+}
+
+.paper-sub {
+  font-family: var(--font-story);
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: #35312c;
+  text-align: center;
+  margin: 0;
+}
+
+.paper-prompt {
+  position: absolute;
+  bottom: -2.1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-story);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: #544e46;
+  white-space: nowrap;
+  transition: opacity 0.4s ease;
+}
+
+.newspaper.is-torn { cursor: default; }
+.newspaper.is-torn .newspaper-half--left { transform: translate(-30px, 16px) rotate(-5.5deg); }
+.newspaper.is-torn .newspaper-half--right { transform: translate(30px, 22px) rotate(6deg); }
+.newspaper.is-torn .paper-prompt { opacity: 0; }
+
+/* ---------- Dread & Finale ---------- */
+.dread-space {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16vh 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10vh;
+}
+
+.dread-line,
+.finale-line {
+  font-family: var(--font-story);
+  font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+  line-height: 1.35;
+  color: #f0ece3;
+  margin: 0;
+}
+
+.shout-line {
+  font-family: var(--font-story);
+  font-style: italic;
+  font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+  color: #f4f0e8;
+  margin: 0;
+}
+
+.order-line {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+}
+
+.gunshot-stage {
+  min-height: 75vh;
+  display: grid;
+  place-items: center;
+}
+
+.gunshot-word {
+  font-family: var(--font-story);
+  font-style: italic;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  color: #ffffff;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.gunshot-word.is-visible { opacity: 1; }
+
+.colophon {
+  position: relative;
+  z-index: 70;
+  text-align: center;
+  padding: 6vh 1.5rem 14vh;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 2s ease;
+}
+
+body.show-colophon .colophon {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.colophon-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.14em;
+  color: #e7e3da;
+  margin: 0 0 1.4rem;
+}
+
+/* ---------- Scroll-Driven Animations ---------- */
+.story.scroll-fallback .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.story.scroll-fallback .reveal.is-inview {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @keyframes ink-reveal {
+    from { opacity: 0; transform: translateY(26px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    animation: ink-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 30%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal,
+  .story.scroll-fallback .reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .prose--top-right,
+  .prose--mid-right,
+  .prose--bottom-right,
+  .prose--right,
+  .voice--right {
+    justify-self: start;
+    align-self: flex-start;
+    text-align: left;
+  }
+}

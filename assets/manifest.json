@@ -1,0 +1,12 @@
+{
+  "_note": "Sumi-e ink establishing plates for Soldier's Return. Chapters V-VII will use built-in atmospheric plates until the remaining illustrations are added.",
+  "scenes": {
+    "1": { "src": "assets/ch1-station.jpg", "type": "image", "label": "Sochi Station" },
+    "2": { "src": "assets/ch2-taxi.jpg", "type": "image", "label": "The Taxi Window" },
+    "3": { "src": "assets/ch3-hq.jpg", "type": "image", "label": "Military Headquarters" },
+    "4": { "src": "assets/ch4-park.jpg", "type": "image", "label": "Chess in the Park" },
+    "5": { "src": null, "type": "auto", "label": "The Café & Newspaper" },
+    "6": { "src": null, "type": "auto", "label": "The Bus & The House" },
+    "7": { "src": null, "type": "auto", "label": "The Forest" }
+  }
+}
