@@ -1,20 +1,18 @@
 /* ==========================================================================
-   Soldier's Return — Seamless Ink Photo-Manipulation Scroll
-   ZERO text rectangles, ZERO borders, ZERO boxed cards.
-   Full-bleed overlapping matte-painting plates dissolved into one continuous
-   scroll with naked editorial typography floating directly in the artwork.
+   Soldier's Return — Pure Black & White Manga Edition (Blood Red Only)
+   Calm bright manga paper for the dream (Ch I–V) -> cracks on the evening
+   bus (Ch VI) -> pitch black & blood in the forest (Ch VII).
+   Zero text rectangles, manga-style dialogue, fast WebP artwork.
    ========================================================================== */
 
 :root {
-  --paper: #ebe7de;
-  --paper-warm: #e4ddd0;
-  --slate: #cfd4d9;
-  --dusk: #111317;
-  --night: #0b0c0f;
-  --abyss: #050608;
-  --ink: #161513;
-  --ink-light: #efebe2;
-  --crimson: #9e2224;
+  --white: #f7f6f2;
+  --ink: #111111;
+  --ink-muted: #555555;
+  --night: #0c0c0e;
+  --abyss: #040405;
+  --light: #f2f1ed;
+  --blood: #a61b1b;
 
   --font-display: 'Oswald', Impact, sans-serif;
   --font-story: 'IM Fell English', Georgia, serif;
@@ -66,8 +64,8 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 1.1rem;
-  color: #e6e2d8;
-  opacity: 0.85;
+  color: #f0f0ec;
+  opacity: 0.88;
 }
 
 .opener-scroll-word {
@@ -82,7 +80,7 @@ body {
 }
 
 @keyframes arrow-breathe {
-  0%, 100% { transform: translateY(0); opacity: 0.55; }
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
   50% { transform: translateY(9px); opacity: 1; }
 }
 
@@ -96,7 +94,7 @@ body {
   background: none;
   border: none;
   padding: 0.4rem;
-  color: #e6e2d8;
+  color: #f0f0ec;
   mix-blend-mode: difference;
   cursor: pointer;
   display: grid;
@@ -105,30 +103,12 @@ body {
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-.sound-icon-btn:hover {
-  opacity: 1;
-  transform: scale(1.08);
-}
-
+.sound-icon-btn:hover { opacity: 1; transform: scale(1.08); }
 .sound-icon-btn[aria-pressed="false"] .icon-sound-on { display: none; }
 .sound-icon-btn[aria-pressed="true"] .icon-sound-off { display: none; }
-
 body.is-blackout .sound-icon-btn { opacity: 0; pointer-events: none; }
 
-.cover-link {
-  appearance: none;
-  background: none;
-  border: none;
-  padding: 0;
-  color: #f2eee5;
-  font-family: var(--font-story);
-  font-style: italic;
-  font-size: 1.25rem;
-  cursor: pointer;
-  border-bottom: 1px solid rgba(242, 238, 229, 0.55);
-}
-
-/* ---------- Atmosphere Canvas & Paper Texture ---------- */
+/* ---------- Overlays ---------- */
 .atmosphere-canvas {
   position: fixed;
   inset: 0;
@@ -144,7 +124,7 @@ body.is-blackout .sound-icon-btn { opacity: 0; pointer-events: none; }
   width: 180%;
   height: 180%;
   z-index: 30;
-  opacity: 0.05;
+  opacity: 0.035;
   filter: url(#paper-grain);
   pointer-events: none;
 }
@@ -155,11 +135,11 @@ body.is-blackout .sound-icon-btn { opacity: 0; pointer-events: none; }
   z-index: 35;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(ellipse 70% 70% at 50% 50%, transparent 32%, rgba(143, 29, 31, 0.58) 100%);
+  background: radial-gradient(ellipse 70% 70% at 50% 50%, transparent 34%, rgba(150, 20, 22, 0.56) 100%);
   transition: opacity 0.8s ease;
 }
 
-.crimson-overlay.is-pulsing { opacity: 0.75; }
+.crimson-overlay.is-pulsing { opacity: 0.72; }
 .crimson-overlay.is-bleeding { opacity: 0.92; }
 
 .blackout-curtain {
@@ -175,7 +155,7 @@ body.is-blackout .sound-icon-btn { opacity: 0; pointer-events: none; }
 body.is-blackout .blackout-curtain { opacity: 1; }
 body.is-blurred .story { filter: blur(4px); }
 
-/* ---------- Continuous Tonal Ground Bands ---------- */
+/* ---------- Pure B&W Story Bands (Calm White Dream -> Night Bus -> Abyss) ---------- */
 .story {
   position: relative;
   z-index: 10;
@@ -184,363 +164,315 @@ body.is-blurred .story { filter: blur(4px); }
 
 .band {
   position: relative;
+  padding: 8vh 0;
 }
 
-.band--paper {
-  background: var(--paper);
+.band--white {
+  background: var(--white);
   color: var(--ink);
 }
 
-.band--dusk {
-  background: linear-gradient(to bottom, #090a0c 0%, var(--dusk) 18%, var(--dusk) 82%, var(--slate) 100%);
-  color: var(--ink-light);
-}
-
-.band--slate {
-  background: linear-gradient(to bottom, var(--slate) 0%, #c6ccd2 82%, var(--paper) 100%);
+.band--white-to-dark {
+  background: linear-gradient(to bottom, var(--white) 0%, var(--white) 76%, var(--night) 100%);
   color: var(--ink);
-}
-
-.band--paper-warm {
-  background: linear-gradient(to bottom, var(--paper) 0%, var(--paper-warm) 45%, #c7bfb0 78%, var(--night) 100%);
-  color: var(--ink);
+  padding-bottom: 16vh;
 }
 
 .band--night {
-  background: linear-gradient(to bottom, var(--night) 0%, #08090c 82%, var(--abyss) 100%);
-  color: var(--ink-light);
+  background: linear-gradient(to bottom, var(--night) 0%, #070709 85%, var(--abyss) 100%);
+  color: var(--light);
 }
 
 .band--abyss {
   background: var(--abyss);
-  color: var(--ink-light);
-  padding-bottom: 16vh;
+  color: var(--light);
+  padding-bottom: 18vh;
 }
 
 /* ==========================================================================
-   Photo-Manipulation Matte Layers (Full-Bleed, Overlapping, Dissolving)
-   Every illustration blends directly into the page & into neighboring art.
+   Manga Layout Primitives (Art & Text in Sequence — NOT Text-on-Wallpapers)
    ========================================================================== */
-.matte {
-  position: relative;
-  width: 100%;
-  min-height: 112vh;
+.manga-wide {
+  max-width: 1180px;
+  margin: 4vh auto 8vh;
+  padding: 0 clamp(0.75rem, 3vw, 2.5rem);
   overflow: hidden;
-  display: grid;
-  grid-template-rows: 1fr 1fr 1fr;
-  padding: 12vh clamp(1.5rem, 7vw, 6.5rem);
 }
 
-.matte--tall {
-  min-height: 128vh;
-}
-
-.matte--medium {
-  min-height: 98vh;
-}
-
-/* Clean transitions between plates without awkward image collisions */
-.matte--overlap {
-  margin-top: 0;
-}
-
-.matte--dark {
-  background: linear-gradient(to bottom, var(--paper) 0%, #090a0c 16%, #090a0c 100%);
-  margin-top: 0;
-}
-
-.matte-img {
-  position: absolute;
-  inset: 0;
+.manga-wide img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-  z-index: 1;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
-  /* Subtle living camera breathing so scenes feel alive like The Boat */
-  animation: living-plate 22s ease-in-out infinite alternate;
+  height: auto;
+  animation: gentle-breathe 20s ease-in-out infinite alternate;
   will-change: transform;
 }
 
-@keyframes living-plate {
-  0%   { transform: scale(1.02) translate3d(0, 0, 0); }
-  50%  { transform: scale(1.06) translate3d(-1.2%, -0.8%, 0); }
-  100% { transform: scale(1.03) translate3d(1%, 0.6%, 0); }
+@keyframes gentle-breathe {
+  0%   { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.035) translate3d(-0.6%, -0.4%, 0); }
 }
 
-/* Taxi & Bus windows gently rock/drift as if the vehicle is moving */
-#scene-2 .matte-img,
-#scene-6 .matte-img {
-  animation: vehicle-drift 16s ease-in-out infinite alternate;
+.vehicle-motion {
+  animation: vehicle-sway 15s ease-in-out infinite alternate !important;
 }
 
-@keyframes vehicle-drift {
-  0%   { transform: scale(1.05) translate3d(-1.6%, 0.3%, 0) rotate(-0.35deg); }
-  50%  { transform: scale(1.07) translate3d(0.8%, -0.5%, 0) rotate(0.3deg); }
-  100% { transform: scale(1.05) translate3d(1.6%, 0.4%, 0) rotate(-0.25deg); }
+@keyframes vehicle-sway {
+  0%   { transform: scale(1.03) translate3d(-1.2%, 0.2%, 0) rotate(-0.3deg); }
+  100% { transform: scale(1.05) translate3d(1.2%, -0.3%, 0) rotate(0.3deg); }
 }
 
-/* Forest canopy slowly rotates/sways overhead */
-#scene-7 .matte-img {
-  animation: canopy-sway 26s ease-in-out infinite alternate;
+.canopy-motion {
+  animation: canopy-spin 24s ease-in-out infinite alternate !important;
 }
 
-@keyframes canopy-sway {
-  0%   { transform: scale(1.06) rotate(-1.2deg); }
-  100% { transform: scale(1.11) rotate(1.4deg); }
+@keyframes canopy-spin {
+  0%   { transform: scale(1.04) rotate(-1.2deg); }
+  100% { transform: scale(1.08) rotate(1.3deg); }
 }
 
-/* Multiply on paper/slate: white watercolor paper becomes transparent cleanly */
-.matte-img--multiply {
+/* Seamless B&W melting on white manga paper */
+.ink-on-white {
   mix-blend-mode: multiply;
-  opacity: 0.96;
-  filter: contrast(1.06);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-composite: intersect;
 }
 
-.matte-img--screen-dark {
-  opacity: 0.94;
-  object-position: center center;
+/* Seamless melting on pitch-black night/glitch sections */
+.ink-on-dark {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-composite: intersect;
 }
 
-.matte-img--soft-dark {
-  opacity: 0.92;
-  filter: contrast(1.04) brightness(0.92);
-}
-
-/* ==========================================================================
-   Naked Editorial Typography (ZERO Rectangles, ZERO Boxes, ZERO Borders)
-   ========================================================================== */
-.prose {
-  position: relative;
-  z-index: 5;
-  max-width: 470px;
-  font-size: clamp(1.02rem, 1.25vw, 1.18rem);
-  line-height: 1.82;
-  margin: 0;
-}
-
-.prose p {
-  margin: 0 0 1.15rem;
-}
-
-.prose p:last-child {
-  margin-bottom: 0;
-}
-
-/* Dark ink text directly on aged paper — soft invisible paper halo only for contrast */
-.prose--dark {
-  color: #141311;
-  text-shadow:
-    0 0 22px rgba(235, 231, 222, 0.95),
-    0 0 42px rgba(235, 231, 222, 0.85);
-}
-
-/* Pale bone text directly on dark ink washes — soft invisible ink halo */
-.prose--light {
-  color: #f1ede4;
-  text-shadow:
-    0 2px 18px rgba(5, 6, 8, 0.95),
-    0 0 38px rgba(5, 6, 8, 0.85);
-}
-
-/* Positioning inside the 3-row matte composition */
-.prose--top-left    { grid-row: 1; align-self: start;  justify-self: start; }
-.prose--top-right   { grid-row: 1; align-self: start;  justify-self: end;   text-align: right; }
-.prose--mid-left    { grid-row: 2; align-self: center; justify-self: start; }
-.prose--mid-right   { grid-row: 2; align-self: center; justify-self: end;   text-align: right; }
-.prose--bottom-left { grid-row: 3; align-self: end;    justify-self: start; }
-.prose--bottom-right{ grid-row: 3; align-self: end;    justify-self: end;   text-align: right; }
-
-.prose--left   { align-self: flex-start; }
-.prose--right  { align-self: flex-end; text-align: right; }
-.prose--center { align-self: center; text-align: center; max-width: 540px; }
-
-/* ==========================================================================
-   Varied-Scale Melted Ink Vignettes (Small / Medium / Tall — Not All Full BG)
-   Blended directly into the page via multiply & soft radial/edge dissolves.
-   ========================================================================== */
-.ink-scene {
-  position: relative;
-  max-width: 1120px;
+/* Text Flow Container */
+.manga-flow {
+  max-width: 860px;
   margin: 0 auto;
-  padding: 8vh clamp(1.5rem, 6vw, 4.5rem);
+  padding: 5vh clamp(1.5rem, 6vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  gap: 5.5vh;
+}
+
+/* Asymmetric Art + Text Pair (Small, Medium, or Tall Artwork beside Naked Text) */
+.manga-pair {
+  max-width: 1080px;
+  margin: 4vh auto;
+  padding: 5vh clamp(1.5rem, 6vw, 4rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: clamp(2rem, 5vw, 4.5rem);
-  z-index: 5;
 }
 
-.ink-vignette {
-  position: relative;
+.manga-art {
   flex-shrink: 0;
-  pointer-events: none;
 }
 
-/* Small intimate spot-illustration (tucked beside a beat, like The Boat) */
-.ink-vignette--small {
-  width: clamp(220px, 30vw, 360px);
-}
-
-/* Medium narrative illustration */
-.ink-vignette--medium {
-  width: clamp(280px, 44vw, 520px);
-}
-
-/* Tall vertical ink illustration */
-.ink-vignette--tall {
-  width: clamp(260px, 36vw, 430px);
-}
-
-.ink-vignette img {
+.manga-art img {
   display: block;
   width: 100%;
   height: auto;
-  animation: vignette-float 11s ease-in-out infinite alternate;
+  animation: art-float 12s ease-in-out infinite alternate;
   will-change: transform;
 }
 
-@keyframes vignette-float {
-  0%   { transform: translateY(0) scale(1); }
-  100% { transform: translateY(-7px) scale(1.02); }
+@keyframes art-float {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-6px); }
 }
 
-.ink-multiply {
-  mix-blend-mode: multiply;
-  filter: contrast(1.06);
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
-  mask-composite: intersect;
-}
+.manga-art--small  { width: clamp(220px, 28vw, 330px); }
+.manga-art--medium { width: clamp(280px, 44vw, 480px); }
+.manga-art--tall   { width: clamp(260px, 35vw, 400px); }
 
-.ink-dissolve {
-  opacity: 0.95;
-  filter: contrast(1.04) brightness(0.95);
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  mask-composite: intersect;
-}
-
-@media (max-width: 820px) {
-  .ink-scene {
-    flex-direction: column;
-    gap: 2.5rem;
-  }
-
-  .ink-vignette--small,
-  .ink-vignette--medium,
-  .ink-vignette--tall {
-    width: min(100%, 380px);
-  }
-}
-
-/* Open paper / night breathing spaces between matte plates */
-.open-space {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 12vh clamp(1.5rem, 6vw, 4.5rem);
-  display: flex;
-  flex-direction: column;
-  gap: 10vh;
-  position: relative;
-  z-index: 5;
-}
-
-.voice {
-  max-width: 470px;
-  font-family: var(--font-story);
-  font-style: italic;
-  font-size: clamp(1.22rem, 1.65vw, 1.48rem);
-  line-height: 1.55;
+/* ---------- Naked Narration (Zero Rectangles) ---------- */
+.narration {
+  max-width: 480px;
+  font-size: clamp(1rem, 1.2vw, 1.14rem);
+  line-height: 1.85;
+  color: var(--ink);
   margin: 0;
 }
 
-.voice--dark  { color: #1a1816; }
-.voice--left  { align-self: flex-start; }
-.voice--right { align-self: flex-end; text-align: right; }
+.narration p { margin: 0 0 1.2rem; }
+.narration p:last-child { margin-bottom: 0; }
+.narration--light  { color: var(--light); }
+.narration--left   { align-self: flex-start; }
+.narration--right  { align-self: flex-end; text-align: right; }
+.narration--center { align-self: center; text-align: center; max-width: 560px; }
 
-.voice-inline {
-  font-family: var(--font-story);
-  font-style: italic;
-  font-size: 1.16em;
+/* ---------- Manga-Style Character Dialogue (No Boxy Rectangles) ---------- */
+.manga-dialogue {
+  max-width: 820px;
+  margin: 4vh auto 8vh;
+  padding: 4vh clamp(1.5rem, 6vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  gap: 4.5vh;
 }
 
-.haunting-line {
-  font-family: var(--font-story);
-  font-style: italic;
-  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
-  line-height: 1.28;
-  margin-top: 1.6rem !important;
-  color: #0e0d0c;
+.manga-dialogue-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+  max-width: 480px;
 }
 
-.crimson-word {
-  color: var(--crimson);
+.manga-speech {
+  max-width: 430px;
+  position: relative;
+  font-family: var(--font-story);
+  font-style: italic;
+  font-size: clamp(1.15rem, 1.5vw, 1.36rem);
+  line-height: 1.55;
+}
+
+.manga-speech p { margin: 0 0 0.6rem; }
+.manga-speech p:last-child { margin-bottom: 0; }
+
+.speaker-tag {
+  display: block;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.35rem;
+}
+
+/* Subtle thin ink stem pointing toward speaker (manga feel, zero boxes) */
+.manga-speech--other {
+  align-self: flex-start;
+  padding-left: 1.15rem;
+  border-left: 2px solid #111;
+}
+
+.manga-speech--self {
+  align-self: flex-end;
+  text-align: right;
+  padding-right: 1.15rem;
+  border-right: 2px solid #888;
+}
+
+.manga-speech--gentle p {
+  font-size: clamp(1.42rem, 2.1vw, 1.85rem);
+  line-height: 1.32;
+  color: #000;
+}
+
+.manga-speech--dark-other {
+  margin-top: 1.4rem;
+  padding-left: 1rem;
+  border-left: 2px solid rgba(242, 241, 237, 0.55);
+}
+
+.manga-speech--dark-self {
+  margin-top: 1.2rem;
+  padding-left: 1rem;
+  border-left: 2px solid rgba(242, 241, 237, 0.25);
+}
+
+.manga-speech--dark-other .speaker-tag,
+.manga-speech--dark-self .speaker-tag,
+.manga-speech--final .speaker-tag {
+  color: #888;
+}
+
+.manga-speech--final {
+  text-align: center;
+  max-width: 560px;
+}
+
+/* ---------- Dream Glitch Cut (Cigarette Blood Taste) ---------- */
+.glitch-cut {
+  background: #08080a;
+  color: var(--light);
+  padding: 10vh clamp(1.5rem, 6vw, 4rem);
+  margin: 6vh 0;
+}
+
+.glitch-pair {
+  max-width: 1060px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.glitch-text {
+  max-width: 470px;
+  font-size: clamp(1rem, 1.2vw, 1.14rem);
+}
+
+.glitch-aside {
+  color: #a5a5a0;
+  font-size: 0.94em;
+  margin-top: 1.4rem;
+}
+
+.blood-word {
+  color: var(--blood);
   font-style: italic;
   font-weight: 700;
+}
+
+/* ---------- Pure B&W Interactive Newspaper (Chapter 5) ---------- */
+.newspaper-stage {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 8vh clamp(1.5rem, 6vw, 4rem) 14vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rem;
 }
 
 .stage-note {
   font-family: var(--font-story);
   font-style: italic;
-  font-size: 1.15rem;
-  color: #4b4842;
+  font-size: 1.12rem;
+  color: var(--ink-muted);
   margin: 0;
 }
 
-.stage-note--dark {
-  color: #8c8880;
-}
-
-/* ---------- Interactive Newspaper Artifact (Chapter 5) ---------- */
-.newspaper-stage {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 8vh clamp(1.5rem, 6vw, 4rem) 18vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4.5rem;
-  position: relative;
-  z-index: 5;
-}
+.stage-note--dark { color: #8c8c88; }
 
 .newspaper {
   position: relative;
-  width: min(100%, 490px);
+  width: min(100%, 480px);
   cursor: pointer;
   user-select: none;
   display: grid;
   grid-template-columns: 1fr 1fr;
   text-align: left;
-  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.16));
   transition: transform 0.35s ease;
 }
 
-.newspaper:hover:not(.is-torn) {
-  transform: translateY(-2px);
-}
+.newspaper:hover:not(.is-torn) { transform: translateY(-2px); }
 
 .newspaper-half {
-  background: #dfd7c7;
-  color: #181614;
-  padding: 1.6rem 1.4rem 1.9rem;
+  background: #ecebe6;
+  color: #111;
+  padding: 1.55rem 1.35rem 1.85rem;
   position: relative;
   overflow: hidden;
-  border-top: 1px solid rgba(24, 22, 20, 0.2);
-  border-bottom: 1px solid rgba(24, 22, 20, 0.2);
+  border-top: 1px solid #222;
+  border-bottom: 1px solid #222;
   transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
 }
 
@@ -559,23 +491,21 @@ body.is-blurred .story { filter: blur(4px); }
   box-sizing: border-box;
 }
 
-.newspaper-half--right > * {
-  transform: translateX(-50%);
-}
+.newspaper-half--right > * { transform: translateX(-50%); }
 
 .paper-masthead {
   font-family: var(--font-display);
   font-size: 0.72rem;
   letter-spacing: 0.2em;
-  color: #4b463f;
+  color: #444;
   text-align: center;
   margin-bottom: 0.5rem;
 }
 
 .paper-rule {
   height: 3px;
-  border-top: 1px solid #262320;
-  border-bottom: 1px solid #262320;
+  border-top: 1px solid #111;
+  border-bottom: 1px solid #111;
   margin-bottom: 0.9rem;
 }
 
@@ -586,67 +516,68 @@ body.is-blurred .story { filter: blur(4px); }
   line-height: 1.06;
   text-align: center;
   margin: 0 0 0.75rem;
-  color: #141210;
+  color: #000;
 }
 
 .paper-sub {
   font-family: var(--font-story);
   font-size: 0.92rem;
   line-height: 1.4;
-  color: #35312c;
+  color: #333;
   text-align: center;
   margin: 0;
 }
 
 .paper-prompt {
   position: absolute;
-  bottom: -2.1rem;
+  bottom: -2rem;
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-story);
   font-style: italic;
-  font-size: 0.95rem;
-  color: #544e46;
+  font-size: 0.92rem;
+  color: #555;
   white-space: nowrap;
   transition: opacity 0.4s ease;
 }
 
 .newspaper.is-torn { cursor: default; }
-.newspaper.is-torn .newspaper-half--left { transform: translate(-30px, 16px) rotate(-5.5deg); }
-.newspaper.is-torn .newspaper-half--right { transform: translate(30px, 22px) rotate(6deg); }
+.newspaper.is-torn .newspaper-half--left { transform: translate(-28px, 15px) rotate(-5.5deg); }
+.newspaper.is-torn .newspaper-half--right { transform: translate(28px, 21px) rotate(6deg); }
 .newspaper.is-torn .paper-prompt { opacity: 0; }
 
 /* ---------- Dread & Finale ---------- */
+.dread-line,
+.finale-line {
+  font-family: var(--font-story);
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  line-height: 1.38;
+  color: #f4f3ef;
+  margin: 1.2rem 0 0;
+}
+
 .dread-space {
-  max-width: 720px;
+  max-width: 680px;
   margin: 0 auto;
-  padding: 16vh 1.5rem;
+  padding: 14vh 1.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 10vh;
-}
-
-.dread-line,
-.finale-line {
-  font-family: var(--font-story);
-  font-size: clamp(1.6rem, 2.8vw, 2.35rem);
-  line-height: 1.35;
-  color: #f0ece3;
-  margin: 0;
+  gap: 7vh;
 }
 
 .shout-line {
   font-family: var(--font-story);
   font-style: italic;
-  font-size: clamp(1.55rem, 2.6vw, 2.15rem);
-  color: #f4f0e8;
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  color: #f4f3ef;
   margin: 0;
 }
 
 .order-line {
   font-family: var(--font-display);
+  font-style: normal;
   font-size: clamp(2.1rem, 4vw, 3.2rem);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -681,24 +612,34 @@ body.is-blurred .story { filter: blur(4px); }
   transition: opacity 2s ease;
 }
 
-body.show-colophon .colophon {
-  opacity: 1;
-  pointer-events: auto;
-}
+body.show-colophon .colophon { opacity: 1; pointer-events: auto; }
 
 .colophon-title {
   font-family: var(--font-display);
   font-size: 1.6rem;
   letter-spacing: 0.14em;
-  color: #e7e3da;
+  color: #f0f0ec;
   margin: 0 0 1.4rem;
+}
+
+.replay-link {
+  appearance: none;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(240, 240, 236, 0.55);
+  color: #f0f0ec;
+  font-family: var(--font-story);
+  font-style: italic;
+  font-size: 1.2rem;
+  padding: 0;
+  cursor: pointer;
 }
 
 /* ---------- Scroll-Driven Animations ---------- */
 .story.scroll-fallback .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.9s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(22px);
+  transition: opacity 0.85s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .story.scroll-fallback .reveal.is-inview {
@@ -707,15 +648,15 @@ body.show-colophon .colophon {
 }
 
 @supports ((animation-timeline: view()) and (animation-range: entry)) {
-  @keyframes ink-reveal {
-    from { opacity: 0; transform: translateY(26px); }
+  @keyframes manga-reveal {
+    from { opacity: 0; transform: translateY(24px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
   .reveal {
-    animation: ink-reveal linear both;
+    animation: manga-reveal linear both;
     animation-timeline: view();
-    animation-range: entry 10% cover 30%;
+    animation-range: entry 8% cover 28%;
   }
 }
 
@@ -723,8 +664,8 @@ body.show-colophon .colophon {
   html { scroll-behavior: auto; }
   .reveal,
   .story.scroll-fallback .reveal,
-  .matte-img,
-  .ink-vignette img,
+  .manga-wide img,
+  .manga-art img,
   .opener-arrow {
     animation: none !important;
     opacity: 1 !important;
@@ -732,13 +673,24 @@ body.show-colophon .colophon {
   }
 }
 
-@media (max-width: 768px) {
-  .prose--top-right,
-  .prose--mid-right,
-  .prose--bottom-right,
-  .prose--right,
-  .voice--right {
-    justify-self: start;
+@media (max-width: 820px) {
+  .manga-pair,
+  .glitch-pair {
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .manga-pair--reverse {
+    flex-direction: column-reverse;
+  }
+
+  .manga-art--small,
+  .manga-art--medium,
+  .manga-art--tall {
+    width: min(100%, 400px);
+  }
+
+  .narration--right {
     align-self: flex-start;
     text-align: left;
   }
