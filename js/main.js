@@ -8,6 +8,7 @@ const body = document.body;
 const soundToggleBtn = document.getElementById('sound-toggle');
 const bands = Array.from(document.querySelectorAll('.band, .opener-black'));
 const crimsonOverlay = document.getElementById('crimson-pulse');
+const bloodDrip = document.getElementById('blood-drip');
 const newspaper = document.getElementById('newspaper');
 const gunshotWord = document.getElementById('gunshot-word');
 const replayBtn = document.getElementById('replay-btn');
@@ -36,9 +37,6 @@ function setActiveScene(sceneNum) {
   if (sceneNum === activeScene) return;
   activeScene = sceneNum;
   body.dataset.activeScene = String(sceneNum);
-
-  if (sceneNum < 6) body.classList.remove('is-blurred');
-  if (sceneNum < 7) crimsonOverlay.classList.remove('is-bleeding');
 
   const audioScene = sceneNum === 0 ? 1 : sceneNum;
   sound.setScene(audioScene);
@@ -100,13 +98,12 @@ const effectObserver = new IntersectionObserver(
       }
 
       if (effect === 'tinnitus-build') {
-        body.classList.add('is-blurred');
         sound.triggerTinnitus();
       }
 
       if (effect === 'forest-wake') {
-        body.classList.remove('is-blurred');
-        crimsonOverlay.classList.add('is-bleeding');
+        // Blood pours down from the top of the screen and stays filling even if scrolling up
+        bloodDrip.classList.add('is-flowing');
       }
 
       if (effect === 'gunshot' && !gunshotFired) {
@@ -152,8 +149,9 @@ function triggerGunshotFinale() {
 replayBtn.addEventListener('click', () => {
   gunshotFired = false;
   firedEffects.clear();
-  body.classList.remove('is-blackout', 'show-colophon', 'is-blurred');
-  crimsonOverlay.classList.remove('is-bleeding', 'is-pulsing');
+  body.classList.remove('is-blackout', 'show-colophon');
+  crimsonOverlay.classList.remove('is-pulsing');
+  bloodDrip.classList.remove('is-flowing');
   gunshotWord.classList.remove('is-visible');
   newspaper.classList.remove('is-torn');
   window.scrollTo({ top: 0, behavior: 'smooth' });
