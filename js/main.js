@@ -1,8 +1,10 @@
 import { Soundscape } from './audio.js';
 import { Atmosphere } from './atmosphere.js';
+import { BloodFlow } from './blood.js';
 
 const sound = new Soundscape();
 const atmosphere = new Atmosphere(document.getElementById('atmosphere-canvas'));
+const bloodFlow = new BloodFlow(document.getElementById('blood-canvas'));
 
 const body = document.body;
 const soundToggleBtn = document.getElementById('sound-toggle');
@@ -36,9 +38,6 @@ function setActiveScene(sceneNum) {
   if (sceneNum === activeScene) return;
   activeScene = sceneNum;
   body.dataset.activeScene = String(sceneNum);
-
-  if (sceneNum < 6) body.classList.remove('is-blurred');
-  if (sceneNum < 7) crimsonOverlay.classList.remove('is-bleeding');
 
   const audioScene = sceneNum === 0 ? 1 : sceneNum;
   sound.setScene(audioScene);
@@ -100,13 +99,12 @@ const effectObserver = new IntersectionObserver(
       }
 
       if (effect === 'tinnitus-build') {
-        body.classList.add('is-blurred');
         sound.triggerTinnitus();
       }
 
       if (effect === 'forest-wake') {
-        body.classList.remove('is-blurred');
-        crimsonOverlay.classList.add('is-bleeding');
+        // Realistic viscous blood rivulets pour from top and persist even scrolling up
+        bloodFlow.start();
       }
 
       if (effect === 'gunshot' && !gunshotFired) {
@@ -152,8 +150,9 @@ function triggerGunshotFinale() {
 replayBtn.addEventListener('click', () => {
   gunshotFired = false;
   firedEffects.clear();
-  body.classList.remove('is-blackout', 'show-colophon', 'is-blurred');
-  crimsonOverlay.classList.remove('is-bleeding', 'is-pulsing');
+  body.classList.remove('is-blackout', 'show-colophon');
+  crimsonOverlay.classList.remove('is-pulsing');
+  bloodFlow.reset();
   gunshotWord.classList.remove('is-visible');
   newspaper.classList.remove('is-torn');
   window.scrollTo({ top: 0, behavior: 'smooth' });

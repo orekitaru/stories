@@ -41,6 +41,10 @@
   <canvas id="atmosphere-canvas" class="atmosphere-canvas" aria-hidden="true"></canvas>
   <div class="paper-texture" aria-hidden="true"></div>
   <div id="crimson-pulse" class="crimson-overlay" aria-hidden="true"></div>
+
+  <!-- Realistic Viscous Blood Flow Canvas (Chapter VII — persists even scrolling up) -->
+  <canvas id="blood-canvas" class="blood-canvas" aria-hidden="true"></canvas>
+
   <div id="blackout-curtain" class="blackout-curtain" aria-hidden="true"></div>
 
   <main id="story" class="story">
@@ -234,22 +238,67 @@
         </div>
       </div>
 
-      <!-- DREAM GLITCH #3: The B&W Tearable Newspaper -->
+      <!-- DREAM GLITCH #3: Authentic Multi-Column Broadsheet Newspaper -->
       <div class="newspaper-stage">
         <p class="stage-note reveal">Afterward, I picked up a newspaper.</p>
 
         <div id="newspaper" class="newspaper reveal" role="button" tabindex="0" aria-label="Tear the newspaper in half">
           <div class="newspaper-half newspaper-half--left">
-            <div class="paper-masthead">THE DAILY CHRONICLE · SOCHI</div>
-            <div class="paper-rule"></div>
-            <h3 class="paper-headline">RUSSIA DEFEATED AT<br />THE EASTERN LINE</h3>
-            <p class="paper-sub">Heavy casualties reported across the forest sector as units fail to hold the final ridge…</p>
+            <div class="paper-sheet">
+              <div class="paper-top-meta">
+                <span>EST. 1954 · SOCHI EDITION</span>
+                <span>NO. 4,812</span>
+                <span>15 KOPEKS</span>
+              </div>
+              <div class="paper-masthead">THE DAILY CHRONICLE</div>
+              <div class="paper-double-rule"></div>
+              <h3 class="paper-headline">RUSSIA DEFEATED AT THE EASTERN LINE</h3>
+              <p class="paper-deck">Final ridge lost after three days of heavy shelling; northern forest regiments unaccounted for</p>
+              <div class="paper-cols">
+                <div class="paper-col">
+                  <p class="paper-lead"><strong>EASTERN SECTOR —</strong> Official dispatches confirmed early Tuesday that defensive positions along the Eastern Line collapsed shortly before dawn. Remaining units were forced into a full retreat across the pine valley.</p>
+                  <p class="paper-copy">Field hospitals in the south remain overwhelmed as transport trains return fewer than half the deployed roster.</p>
+                </div>
+                <div class="paper-col paper-col--photo">
+                  <img class="paper-halftone" src="assets/ch2-crows.webp" alt="" />
+                  <span class="paper-caption">Fig. 1 — Pine ridge east of the river, morning after the engagement.</span>
+                </div>
+                <div class="paper-col">
+                  <p class="paper-side-head">LOCAL &amp; SOCIETY</p>
+                  <p class="paper-copy">• Harbor promenade reopens for autumn evening strolls.</p>
+                  <p class="paper-copy">• <em>Inside, p. 6:</em> Actress Elena Morozova spotted leaving Moscow opera with unnamed industrialist.</p>
+                </div>
+              </div>
+            </div>
           </div>
+
           <div class="newspaper-half newspaper-half--right" aria-hidden="true">
-            <div class="paper-masthead">THE DAILY CHRONICLE · SOCHI</div>
-            <div class="paper-rule"></div>
-            <h3 class="paper-headline">RUSSIA DEFEATED AT<br />THE EASTERN LINE</h3>
-            <p class="paper-sub">Heavy casualties reported across the forest sector as units fail to hold the final ridge…</p>
+            <div class="paper-sheet">
+              <div class="paper-top-meta">
+                <span>EST. 1954 · SOCHI EDITION</span>
+                <span>NO. 4,812</span>
+                <span>15 KOPEKS</span>
+              </div>
+              <div class="paper-masthead">THE DAILY CHRONICLE</div>
+              <div class="paper-double-rule"></div>
+              <h3 class="paper-headline">RUSSIA DEFEATED AT THE EASTERN LINE</h3>
+              <p class="paper-deck">Final ridge lost after three days of heavy shelling; northern forest regiments unaccounted for</p>
+              <div class="paper-cols">
+                <div class="paper-col">
+                  <p class="paper-lead"><strong>EASTERN SECTOR —</strong> Official dispatches confirmed early Tuesday that defensive positions along the Eastern Line collapsed shortly before dawn. Remaining units were forced into a full retreat across the pine valley.</p>
+                  <p class="paper-copy">Field hospitals in the south remain overwhelmed as transport trains return fewer than half the deployed roster.</p>
+                </div>
+                <div class="paper-col paper-col--photo">
+                  <img class="paper-halftone" src="assets/ch2-crows.webp" alt="" />
+                  <span class="paper-caption">Fig. 1 — Pine ridge east of the river, morning after the engagement.</span>
+                </div>
+                <div class="paper-col">
+                  <p class="paper-side-head">LOCAL &amp; SOCIETY</p>
+                  <p class="paper-copy">• Harbor promenade reopens for autumn evening strolls.</p>
+                  <p class="paper-copy">• <em>Inside, p. 6:</em> Actress Elena Morozova spotted leaving Moscow opera with unnamed industrialist.</p>
+                </div>
+              </div>
+            </div>
           </div>
           <span class="paper-prompt" id="paper-prompt">tap to tear</span>
         </div>
@@ -297,16 +346,27 @@
       </div>
     </section>
 
-    <!-- ==================== CHAPTER 7: THE FOREST (REALITY & BLOOD) ==================== -->
+    <!-- ==================== CHAPTER 7: MEMORY COLLAPSE & THE FOREST ==================== -->
     <section id="scene-7" class="band band--abyss" data-scene="7">
 
-      <div class="manga-flow beat--trigger" data-effect="forest-wake">
+      <div class="manga-flow">
         <p class="finale-line reveal">My vision began to blur.</p>
         <p class="finale-line reveal">Seconds later, the bad taste of the cigarette returned—no, <em class="blood-word">the taste of blood.</em></p>
       </div>
 
-      <div class="manga-wide manga-wide--dark reveal">
-        <img class="ink-on-dark canopy-motion" src="assets/ch7-forest.webp" alt="Looking up through dark pine treetops at circling crows with crimson ink splatter" loading="lazy" decoding="async" />
+      <!-- Rapid, progressively blurred dream-memory flashes AFTER the text and BEFORE opening his eyes -->
+      <div class="memory-collapse" aria-hidden="true">
+        <div class="blur-flash blur-flash--1 reveal"><img src="assets/ch1-station-morning.webp" alt="" loading="lazy" decoding="async" /></div>
+        <div class="blur-flash blur-flash--2 reveal"><img src="assets/ch2-padlocks.webp" alt="" loading="lazy" decoding="async" /></div>
+        <div class="blur-flash blur-flash--3 reveal"><img src="assets/ch3-officer.webp" alt="" loading="lazy" decoding="async" /></div>
+        <div class="blur-flash blur-flash--4 reveal"><img src="assets/ch4-chess.webp" alt="" loading="lazy" decoding="async" /></div>
+        <div class="blur-flash blur-flash--5 reveal"><img src="assets/ch6-house.webp" alt="" loading="lazy" decoding="async" /></div>
+        <div class="blur-flash blur-flash--6 reveal"><img src="assets/ch6-sleeve.webp" alt="" loading="lazy" decoding="async" /></div>
+      </div>
+
+      <!-- Eyes open -> triggers viscous blood pouring down from top of screen -->
+      <div class="manga-wide manga-wide--dark beat--trigger reveal" data-effect="forest-wake">
+        <img class="ink-on-dark canopy-motion" src="assets/ch7-forest.webp" alt="Looking up through dark pine treetops at circling crows" loading="lazy" decoding="async" />
       </div>
 
       <div class="manga-flow">
