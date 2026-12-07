@@ -42,8 +42,13 @@
   <div class="paper-texture" aria-hidden="true"></div>
   <div id="crimson-pulse" class="crimson-overlay" aria-hidden="true"></div>
 
-  <!-- Realistic Viscous Blood Flow Canvas (Chapter VII — persists even scrolling up) -->
-  <canvas id="blood-canvas" class="blood-canvas" aria-hidden="true"></canvas>
+  <!-- Viscous Blood Dripping From Top of Screen (Chapter VII — persists even scrolling up) -->
+  <div id="blood-drip" class="blood-drip" aria-hidden="true">
+    <div class="blood-mass"></div>
+    <svg class="blood-edge" viewBox="0 0 1200 220" preserveAspectRatio="none">
+      <path fill="#6d090b" d="M0,0 L1200,0 L1200,32 C1170,32 1165,118 1142,118 C1118,118 1114,44 1082,44 C1050,44 1042,165 1018,165 C994,165 988,52 952,52 C918,52 912,135 886,135 C860,135 854,38 818,38 C782,38 776,198 748,198 C720,198 712,58 672,58 C634,58 626,142 598,142 C570,142 562,40 524,40 C486,40 480,176 452,176 C424,176 416,50 378,50 C340,50 332,126 306,126 C280,126 272,36 234,36 C196,36 188,188 160,188 C132,188 124,48 86,48 C50,48 42,122 18,122 C6,122 0,72 0,34 Z" />
+    </svg>
+  </div>
 
   <div id="blackout-curtain" class="blackout-curtain" aria-hidden="true"></div>
 

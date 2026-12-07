@@ -141,19 +141,37 @@ body.is-blackout .sound-icon-btn { opacity: 0; pointer-events: none; }
 
 .crimson-overlay.is-pulsing { opacity: 0.72; }
 
-/* ---------- Realistic Viscous Blood Flow Canvas (Chapter VII) ---------- */
-.blood-canvas {
+/* ---------- Viscous Blood Pouring From Top of Screen (Chapter VII) ---------- */
+.blood-drip {
   position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 125vh;
   z-index: 45;
   pointer-events: none;
-  mix-blend-mode: multiply;
+  transform: translateY(-125vh);
+  transition: transform 6.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
 }
 
-body[data-active-scene="7"] .blood-canvas {
-  mix-blend-mode: normal;
+.blood-drip.is-flowing {
+  transform: translateY(-18vh);
+}
+
+.blood-mass {
+  width: 100%;
+  height: 82%;
+  background: linear-gradient(to bottom, #3a0305 0%, #6d090b 65%, #6d090b 100%);
+  opacity: 0.86;
+}
+
+.blood-edge {
+  display: block;
+  width: 100%;
+  height: 18%;
+  margin-top: -1px;
+  opacity: 0.86;
 }
 
 .blackout-curtain {
