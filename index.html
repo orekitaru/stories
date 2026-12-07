@@ -41,15 +41,6 @@
   <canvas id="atmosphere-canvas" class="atmosphere-canvas" aria-hidden="true"></canvas>
   <div class="paper-texture" aria-hidden="true"></div>
   <div id="crimson-pulse" class="crimson-overlay" aria-hidden="true"></div>
-
-  <!-- Viscous Blood Dripping From Top of Screen (Chapter VII — persists even scrolling up) -->
-  <div id="blood-drip" class="blood-drip" aria-hidden="true">
-    <div class="blood-mass"></div>
-    <svg class="blood-edge" viewBox="0 0 1200 220" preserveAspectRatio="none">
-      <path fill="#6d090b" d="M0,0 L1200,0 L1200,32 C1170,32 1165,118 1142,118 C1118,118 1114,44 1082,44 C1050,44 1042,165 1018,165 C994,165 988,52 952,52 C918,52 912,135 886,135 C860,135 854,38 818,38 C782,38 776,198 748,198 C720,198 712,58 672,58 C634,58 626,142 598,142 C570,142 562,40 524,40 C486,40 480,176 452,176 C424,176 416,50 378,50 C340,50 332,126 306,126 C280,126 272,36 234,36 C196,36 188,188 160,188 C132,188 124,48 86,48 C50,48 42,122 18,122 C6,122 0,72 0,34 Z" />
-    </svg>
-  </div>
-
   <div id="blackout-curtain" class="blackout-curtain" aria-hidden="true"></div>
 
   <main id="story" class="story">
@@ -68,152 +59,159 @@
     <!-- ==================== CHAPTER 1: SOCHI STATION (CALM DREAM) ==================== -->
     <section id="scene-1" class="band band--white" data-scene="1">
 
-      <!-- RULE 2: Text above -> Slanted bordered strip -> Text below -->
-      <div class="strip-sequence">
-        <p class="narration narration--left reveal">The train pulled into Sochi. I stepped onto the platform with the rest of my comrades, the heavy thud of our military boots blending into the clamor of disembarking passengers.</p>
-
-        <div class="manga-strip manga-strip--tilt-left reveal">
-          <img src="assets/ch1-station-morning.webp" alt="Peaceful sunlit morning at Sochi train station" fetchpriority="high" decoding="async" />
-        </div>
-
-        <p class="narration narration--right reveal">It was the first time I had seen the station in ten years. We had been conscripted and shipped out from this very place when I was still in my twenties. There had been more of us then than were standing here today.</p>
+      <!-- Calm sunlit manga opening plate (stands on its own, NOT a text wallpaper) -->
+      <div class="manga-wide reveal">
+        <img class="ink-on-white" src="assets/ch1-station-morning.webp" alt="Peaceful morning at Sochi train station" fetchpriority="high" decoding="async" />
       </div>
 
-      <!-- RULE 1: Frameless object directly on page + text on the right -->
-      <div class="frameless-row">
-        <div class="frameless-art frameless-art--medium reveal">
-          <img class="ink-cutout" src="assets/ch1-boots.webp" alt="Combat boots stepping onto wet concrete" loading="lazy" decoding="async" />
-        </div>
+      <div class="manga-flow">
+        <p class="narration narration--center reveal">The train pulled into Sochi.</p>
+        <p class="narration narration--left reveal">I stepped onto the platform with the rest of my comrades, the heavy thud of our military boots blending into the clamor of disembarking passengers.</p>
+      </div>
+
+      <!-- Medium melted illustration alongside narration -->
+      <div class="manga-pair">
         <div class="narration reveal">
+          <p>It was the first time I had seen the station in ten years. We had been conscripted and shipped out from this very place when I was still in my twenties. There had been more of us then than were standing here today.</p>
           <p>The station had grown much larger, yet it was just as loud as I had left it. It was one of the few times since my conscription that I had seen so many children—parents hurrying after them across the concourse—while a few young men stood smoking in a corner.</p>
-          <p>I asked one of them for a cigarette and stood beside him. He lit it and handed it over. Noticing my uniform, he spoke:</p>
+        </div>
+        <div class="manga-art manga-art--medium reveal">
+          <img class="ink-on-white" src="assets/ch1-boots.webp" alt="Combat boots stepping onto wet concrete" loading="lazy" decoding="async" />
         </div>
       </div>
 
-      <!-- RULE 4: Real Manga Dialogue — Bubbles directly ABOVE the frameless character -->
-      <div class="dialogue-stage">
-        <div class="bubble-cluster">
-          <div class="speech-bubble speech-bubble--left reveal">
-            <p>“The guys my age were drafted two months ago. I’m the only breadwinner in my family, so I stayed behind. It must be hard out there.”</p>
-          </div>
-          <div class="speech-bubble speech-bubble--right reveal">
-            <p>“It is. Not because of the drills, or the battles, or the strict protocols. It’s the distance.”</p>
-            <p>“I haven’t seen this city or its people in years. Everyone here must have changed.”</p>
-          </div>
+      <!-- Manga-Style Dialogue Exchange -->
+      <div class="manga-dialogue">
+        <p class="narration narration--left reveal">I asked one of them for a cigarette and stood beside him. He lit it and handed it over. Noticing my uniform, he spoke:</p>
+
+        <div class="manga-speech manga-speech--other reveal">
+          <span class="speaker-tag">Young man</span>
+          <p>“The guys my age were drafted two months ago. I’m the only breadwinner in my family, so I stayed behind. It must be hard out there.”</p>
         </div>
-        <div class="dialogue-figure reveal">
-          <img class="ink-cutout" src="assets/manga-smoker.webp" alt="Calm smiling young man offering a cigarette" loading="lazy" decoding="async" />
+
+        <div class="manga-speech manga-speech--self reveal">
+          <span class="speaker-tag">Me</span>
+          <p>“It is. Not because of the drills, or the battles, or the strict protocols. It’s the distance.”</p>
+          <p>“I haven’t seen this city or its people in years. Everyone here must have changed.”</p>
         </div>
       </div>
 
-      <!-- DREAM GLITCH #1 (Rule 1 on pitch dark: frameless hand + cigarette with ONLY red ember) -->
+      <!-- DREAM GLITCH #1: Sudden dark cut on the blood-tasting cigarette (ONLY red in first half) -->
       <div class="glitch-cut beat--trigger" data-effect="blood-taste">
-        <div class="frameless-row">
-          <div class="frameless-art frameless-art--medium reveal">
-            <img class="ink-cutout-dark" src="assets/ch1-cigarette.webp" alt="Weathered hand holding a cigarette with a crimson ember" loading="lazy" decoding="async" />
+        <div class="glitch-pair">
+          <div class="manga-art manga-art--medium reveal">
+            <img class="ink-on-dark" src="assets/ch1-cigarette.webp" alt="Weathered hand holding a cigarette with a crimson ember" loading="lazy" decoding="async" />
           </div>
-          <div class="glitch-narration reveal">
+          <div class="glitch-text reveal">
             <p>I took a drag. It tasted terrible—<em class="blood-word">like there was blood in my mouth.</em></p>
             <p class="glitch-aside">I stubbed it out quickly. The young man noticed and joked:</p>
-            <div class="speech-bubble speech-bubble--dark reveal">
+            <div class="manga-speech manga-speech--dark-other">
+              <span class="speaker-tag">Young man</span>
               <p>“Maybe the cigarettes changed too.”</p>
             </div>
-            <div class="speech-bubble speech-bubble--dark speech-bubble--dark-reply reveal">
+            <div class="manga-speech manga-speech--dark-self">
+              <span class="speaker-tag">Me</span>
               <p>“We smoked out there as well—constantly. But the barracks only stocked the cheap kind. Maybe it ruined my taste.”</p>
             </div>
           </div>
         </div>
       </div>
 
+      <!-- Calm returns immediately -->
       <div class="manga-flow">
         <p class="narration narration--right reveal">A voice called out. The officer-in-charge stood by the station doors, reading our names one by one so each of us could board a taxi to headquarters.</p>
       </div>
     </section>
 
-    <!-- ==================== CHAPTER 2: THE ROAD (CALM SUNLIT RIVERSIDE) ==================== -->
+    <!-- ==================== CHAPTER 2: THE ROAD (CALM WITH CROW GLITCH) ==================== -->
     <section id="scene-2" class="band band--white" data-scene="2">
 
-      <!-- RULE 2: Text above -> Slanted bordered riverside strip -> Text below -->
-      <div class="strip-sequence">
-        <p class="narration narration--left reveal">On the way to headquarters, I spent the whole ride looking out the window. We crossed the river. Families sat along the banks; lovers were clipping padlocks to the railing, just as we used to in our youth.</p>
-
-        <div class="manga-strip manga-strip--tilt-right reveal">
-          <img src="assets/manga-river.webp" alt="Peaceful sunlit Sochi riverside with families and padlocks" loading="lazy" decoding="async" />
-        </div>
-
-        <p class="narration narration--right reveal">Next we passed <em>Restoran Karat</em>—where I had held my law school graduation dinner, where my parents and uncles had come in from the village, and where I had first met my wife.</p>
+      <div class="manga-wide reveal">
+        <img class="ink-on-white ink-soft-bw" src="assets/ch2-taxi.webp" alt="View from a taxi window passing a misty river" loading="lazy" decoding="async" />
       </div>
 
-      <!-- RULE 1: Frameless crows rising beside text -->
-      <div class="frameless-row frameless-row--reverse beat--trigger" data-effect="crows-swell">
+      <div class="manga-flow">
+        <p class="narration narration--left reveal">On the way to headquarters, I spent the whole ride looking out the window. We crossed the river. Families sat along the banks; lovers were clipping padlocks to the railing, just as we used to in our youth.</p>
+      </div>
+
+      <!-- Small intimate spot drawing of padlocks -->
+      <div class="manga-pair manga-pair--reverse">
+        <div class="manga-art manga-art--small reveal">
+          <img class="ink-on-white" src="assets/ch2-padlocks.webp" alt="Padlocks clipped to a misty river bridge railing" loading="lazy" decoding="async" />
+        </div>
+        <div class="narration reveal">
+          <p>Next we passed <em>Restoran Karat</em>—where I had held my law school graduation dinner, where my parents and uncles had come in from the village, and where I had first met my wife.</p>
+        </div>
+      </div>
+
+      <!-- DREAM GLITCH #2: The forest & loud crows -->
+      <div class="manga-pair beat--trigger" data-effect="crows-swell">
         <div class="narration reveal">
           <p>Then we passed the forest. A shiver ran through me. I didn’t want to look in there.</p>
           <p>Still, I noticed people enjoying themselves nearby. The streets were spotless—I spotted several street sweepers through the glass—yet the cawing of crows was so loud you could barely hear anything else.</p>
           <p>I asked the driver to turn up the radio. He told me we were only a minute or two away, so there was no point.</p>
         </div>
-        <div class="frameless-art frameless-art--tall reveal">
-          <img class="ink-cutout" src="assets/ch2-crows.webp" alt="Tall pine trees with black crows taking flight" loading="lazy" decoding="async" />
+        <div class="manga-art manga-art--tall reveal">
+          <img class="ink-on-white" src="assets/ch2-crows.webp" alt="Tall pine trees with black crows taking flight" loading="lazy" decoding="async" />
         </div>
       </div>
     </section>
 
-    <!-- ==================== CHAPTER 3: HEADQUARTERS ==================== -->
+    <!-- ==================== CHAPTER 3: HEADQUARTERS (QUIET CALM) ==================== -->
     <section id="scene-3" class="band band--white" data-scene="3">
 
-      <!-- RULE 2: Text above -> Slanted bordered HQ strip -> Text below -->
-      <div class="strip-sequence">
+      <div class="manga-wide reveal">
+        <img class="ink-on-white" src="assets/ch3-hq.webp" alt="Quiet military headquarters hall" loading="lazy" decoding="async" />
+      </div>
+
+      <div class="manga-flow">
         <p class="narration narration--left reveal">I stepped inside the headquarters. Soldiers were moving everywhere, yet the place was strangely silent.</p>
-
-        <div class="manga-strip manga-strip--tilt-left reveal">
-          <img src="assets/ch3-hq.webp" alt="Quiet military headquarters hall" loading="lazy" decoding="async" />
-        </div>
-
         <p class="narration narration--right reveal">I felt cold, so I sat away from the open gate. A few minutes later, I heard someone calling my name. Even though I answered, he kept calling—maybe because I was sitting too far from the desk. I walked over.</p>
       </div>
 
-      <!-- RULE 4: Manga Dialogue — Bubbles directly ABOVE the calm officer -->
-      <div class="dialogue-stage">
-        <p class="narration narration--left reveal">I stood before the officer. His face looked familiar, though I couldn’t place him.</p>
-        <div class="bubble-cluster">
-          <div class="speech-bubble speech-bubble--left reveal">
+      <!-- Officer dialogue manga-style -->
+      <div class="manga-pair manga-pair--reverse">
+        <div class="manga-art manga-art--tall reveal">
+          <img class="ink-on-white" src="assets/ch3-officer.webp" alt="Officer's hand pointing to a discharge paper" loading="lazy" decoding="async" />
+        </div>
+        <div class="manga-dialogue-col">
+          <p class="narration reveal">I stood before the officer. His face looked familiar, though I couldn’t place him.</p>
+          <div class="manga-speech manga-speech--other reveal">
+            <span class="speaker-tag">Officer</span>
             <p>“Sign here. And here as well.”</p>
           </div>
-          <div class="speech-bubble speech-bubble--right reveal">
+          <div class="manga-speech manga-speech--self reveal">
+            <span class="speaker-tag">Me</span>
             <p>“All right.”</p>
           </div>
-          <div class="speech-bubble speech-bubble--left speech-bubble--gentle reveal">
+          <div class="manga-speech manga-speech--other manga-speech--gentle reveal">
+            <span class="speaker-tag">Officer</span>
             <p>“Your service is finished. You can rest now, sir.”</p>
           </div>
+          <p class="narration reveal">He called the next name, and I walked away without asking for his name or service number.</p>
         </div>
-        <div class="dialogue-figure reveal">
-          <img class="ink-cutout" src="assets/manga-officer.webp" alt="Calm, gentle military officer looking up from his desk" loading="lazy" decoding="async" />
-        </div>
-        <p class="narration narration--right reveal">He called the next name, and I walked away without asking for his name or service number.</p>
       </div>
     </section>
 
-    <!-- ==================== CHAPTER 4: CHESS IN THE PARK ==================== -->
+    <!-- ==================== CHAPTER 4: CHESS IN THE PARK (CALM AFTERNOON) ==================== -->
     <section id="scene-4" class="band band--white" data-scene="4">
 
-      <!-- RULE 2: Text above -> Slanted bordered park strip -> Text below -->
-      <div class="strip-sequence">
-        <p class="narration narration--left reveal">I knew the bus wouldn’t arrive until evening, so I wandered into a nearby park.</p>
-
-        <div class="manga-strip manga-strip--tilt-right reveal">
-          <img src="assets/ch4-park.webp" alt="Quiet autumn park path" loading="lazy" decoding="async" />
-        </div>
-
-        <p class="narration narration--right reveal">A few young men were playing chess, and I stopped to watch. One of them invited me to a game.</p>
+      <div class="manga-wide reveal">
+        <img class="ink-on-white" src="assets/ch4-park.webp" alt="Quiet autumn park path" loading="lazy" decoding="async" />
       </div>
 
-      <!-- RULE 1: Frameless cheerful chess boy directly on page + text on right -->
-      <div class="frameless-row beat--trigger" data-effect="chess-clack">
-        <div class="frameless-art frameless-art--medium reveal">
-          <img class="ink-cutout" src="assets/manga-chess-boy.webp" alt="Cheerful young man smiling over a park chessboard" loading="lazy" decoding="async" />
-        </div>
+      <div class="manga-flow">
+        <p class="narration narration--left reveal">I knew the bus wouldn’t arrive until evening, so I wandered into a nearby park. A few young men were playing chess, and I stopped to watch. One of them invited me to a game.</p>
+      </div>
+
+      <!-- Small spot illustration of knocked-over pawns -->
+      <div class="manga-pair beat--trigger" data-effect="chess-clack">
         <div class="narration reveal">
-          <p>I remember winning, though I can’t remember how I moved the pieces.</p>
+          <p class="memory-blur">I remember winning, though I can’t remember how I moved the pieces.</p>
           <p>All I remember is the boy across from me sacrificing his pawns recklessly. When I asked him why, he told me it was a new style that had recently caught on.</p>
+        </div>
+        <div class="manga-art manga-art--small reveal">
+          <img class="ink-on-white" src="assets/ch4-chess.webp" alt="Wooden chess pawns on a park board" loading="lazy" decoding="async" />
         </div>
       </div>
     </section>
@@ -221,145 +219,75 @@
     <!-- ==================== CHAPTER 5: THE CAFÉ & NEWSPAPER ==================== -->
     <section id="scene-5" class="band band--white-to-dark" data-scene="5">
 
-      <!-- RULE 1: Frameless steaming coffee cup directly on white paper + text on right -->
-      <div class="frameless-row">
-        <div class="frameless-art frameless-art--small reveal">
-          <img class="ink-cutout" src="assets/ch5-coffee.webp" alt="Steaming porcelain coffee cup" loading="lazy" decoding="async" />
-        </div>
+      <div class="manga-wide reveal">
+        <img class="ink-on-white" src="assets/ch5-cafe.webp" alt="Quiet Sochi neighborhood café" loading="lazy" decoding="async" />
+      </div>
+
+      <!-- Small isolated coffee cup spot melted seamlessly onto white paper -->
+      <div class="manga-pair">
         <div class="narration reveal">
           <p>I said goodbye to the boys and walked into a café to order a cup of coffee. I hadn’t tasted coffee in years—at the front, all they ever served was black tea.</p>
           <p>After the first cup, a shiver ran through my body. The taste that had carried me through all my years of university flooded back. I went up to the owner and praised it so warmly that my enthusiasm took him by surprise.</p>
         </div>
+        <div class="manga-art manga-art--small reveal">
+          <img class="ink-on-white" src="assets/ch5-coffee.webp" alt="Steaming porcelain coffee cup" loading="lazy" decoding="async" />
+        </div>
       </div>
 
-      <!-- Authentic 3-column Broadsheet Newspaper (Tap to Tear) -->
+      <!-- DREAM GLITCH #3: The B&W Tearable Newspaper -->
       <div class="newspaper-stage">
         <p class="stage-note reveal">Afterward, I picked up a newspaper.</p>
 
         <div id="newspaper" class="newspaper reveal" role="button" tabindex="0" aria-label="Tear the newspaper in half">
           <div class="newspaper-half newspaper-half--left">
-            <div class="paper-sheet">
-              <div class="paper-top-meta">
-                <span>EST. 1954 · SOCHI EDITION</span>
-                <span>NO. 4,812</span>
-                <span>15 KOPEKS</span>
-              </div>
-              <div class="paper-masthead">THE DAILY CHRONICLE</div>
-              <div class="paper-double-rule"></div>
-              <h3 class="paper-headline">RUSSIA DEFEATED AT THE EASTERN LINE</h3>
-              <p class="paper-deck">Final ridge lost after three days of heavy shelling; northern forest regiments unaccounted for</p>
-              <div class="paper-cols">
-                <div class="paper-col">
-                  <p class="paper-lead"><strong>EASTERN SECTOR —</strong> Official dispatches confirmed early Tuesday that defensive positions along the Eastern Line collapsed shortly before dawn. Remaining units were forced into a full retreat across the pine valley.</p>
-                  <p class="paper-copy">Field hospitals in the south remain overwhelmed as transport trains return fewer than half the deployed roster.</p>
-                </div>
-                <div class="paper-col paper-col--photo">
-                  <img class="paper-halftone" src="assets/ch2-crows.webp" alt="" />
-                  <span class="paper-caption">Fig. 1 — Pine ridge east of the river, morning after the engagement.</span>
-                </div>
-                <div class="paper-col">
-                  <p class="paper-side-head">LOCAL &amp; SOCIETY</p>
-                  <p class="paper-copy">• Harbor promenade reopens for autumn evening strolls.</p>
-                  <p class="paper-copy">• <em>Inside, p. 6:</em> Actress Elena Morozova spotted leaving Moscow opera with unnamed industrialist.</p>
-                </div>
-              </div>
-            </div>
+            <div class="paper-masthead">THE DAILY CHRONICLE · SOCHI</div>
+            <div class="paper-rule"></div>
+            <h3 class="paper-headline">RUSSIA DEFEATED AT<br />THE EASTERN LINE</h3>
+            <p class="paper-sub">Heavy casualties reported across the forest sector as units fail to hold the final ridge…</p>
           </div>
-
           <div class="newspaper-half newspaper-half--right" aria-hidden="true">
-            <div class="paper-sheet">
-              <div class="paper-top-meta">
-                <span>EST. 1954 · SOCHI EDITION</span>
-                <span>NO. 4,812</span>
-                <span>15 KOPEKS</span>
-              </div>
-              <div class="paper-masthead">THE DAILY CHRONICLE</div>
-              <div class="paper-double-rule"></div>
-              <h3 class="paper-headline">RUSSIA DEFEATED AT THE EASTERN LINE</h3>
-              <p class="paper-deck">Final ridge lost after three days of heavy shelling; northern forest regiments unaccounted for</p>
-              <div class="paper-cols">
-                <div class="paper-col">
-                  <p class="paper-lead"><strong>EASTERN SECTOR —</strong> Official dispatches confirmed early Tuesday that defensive positions along the Eastern Line collapsed shortly before dawn. Remaining units were forced into a full retreat across the pine valley.</p>
-                  <p class="paper-copy">Field hospitals in the south remain overwhelmed as transport trains return fewer than half the deployed roster.</p>
-                </div>
-                <div class="paper-col paper-col--photo">
-                  <img class="paper-halftone" src="assets/ch2-crows.webp" alt="" />
-                  <span class="paper-caption">Fig. 1 — Pine ridge east of the river, morning after the engagement.</span>
-                </div>
-                <div class="paper-col">
-                  <p class="paper-side-head">LOCAL &amp; SOCIETY</p>
-                  <p class="paper-copy">• Harbor promenade reopens for autumn evening strolls.</p>
-                  <p class="paper-copy">• <em>Inside, p. 6:</em> Actress Elena Morozova spotted leaving Moscow opera with unnamed industrialist.</p>
-                </div>
-              </div>
-            </div>
+            <div class="paper-masthead">THE DAILY CHRONICLE · SOCHI</div>
+            <div class="paper-rule"></div>
+            <h3 class="paper-headline">RUSSIA DEFEATED AT<br />THE EASTERN LINE</h3>
+            <p class="paper-sub">Heavy casualties reported across the forest sector as units fail to hold the final ridge…</p>
           </div>
           <span class="paper-prompt" id="paper-prompt">tap to tear</span>
         </div>
 
         <p class="narration narration--center reveal">The moment I read it, I tore the paper in half. I knew it had to be some cheap tabloid—because that battle had been my very last before coming home, and we had won it decisively.</p>
-      </div>
-
-      <!-- RULE 1: Frameless kind smiling café owner directly on page -->
-      <div class="frameless-row">
-        <div class="frameless-art frameless-art--small reveal">
-          <img class="ink-cutout" src="assets/manga-cafe-owner.webp" alt="Warm older café owner smiling gently behind counter" loading="lazy" decoding="async" />
-        </div>
-        <div class="narration reveal">
-          <p>I told the café owner as much. He only smiled and said he kept it around for his wife, who liked reading celebrity gossip.</p>
-        </div>
+        <p class="narration narration--right reveal">I told the café owner as much. He only smiled and said he kept it around for his wife, who liked reading celebrity gossip.</p>
       </div>
     </section>
 
     <!-- ==================== CHAPTER 6: THE BUS & THE HOUSE (THE DREAM CRACKS) ==================== -->
     <section id="scene-6" class="band band--night" data-scene="6">
 
-      <!-- RULE 2: Text above -> Slanted bordered evening bus strip -> Text below -->
-      <div class="strip-sequence">
+      <div class="manga-wide manga-wide--dark reveal">
+        <img class="ink-on-dark vehicle-motion" src="assets/ch6-bus.webp" alt="Back seat of an evening bus" loading="lazy" decoding="async" />
+      </div>
+
+      <div class="manga-flow">
         <p class="narration narration--light narration--left reveal">The bus arrived. I climbed aboard and took a seat at the very back, resting my forehead against the glass.</p>
-
-        <div class="manga-strip manga-strip--dark manga-strip--tilt-left reveal">
-          <img class="vehicle-motion" src="assets/ch6-bus.webp" alt="Back seat of an evening bus" loading="lazy" decoding="async" />
-        </div>
+        <p class="narration narration--light narration--right reveal">I remembered sitting with my wife and daughter at the dinner table. On the day we said goodbye, my daughter was seven—she must be getting ready for university now.</p>
+        <p class="narration narration--light narration--left reveal">Whenever I called from the barracks, she talked endlessly about her days, about how she was always writing about me in the school paper. She had asked if she could introduce me to her best friend when I got back.</p>
       </div>
 
-      <!-- RULE 3: Angled Memory Mosaic Grid ("part of memories only — every square = picture") + text on right -->
-      <div class="memory-mosaic-stage">
-        <div class="memory-mosaic reveal" aria-hidden="true">
-          <div class="mosaic-grid">
-            <div class="mosaic-cell"><img src="assets/manga-family-dinner.webp" alt="" loading="lazy" decoding="async" /></div>
-            <div class="mosaic-cell"><img src="assets/manga-river.webp" alt="" loading="lazy" decoding="async" /></div>
-            <div class="mosaic-cell"><img src="assets/ch1-station-morning.webp" alt="" loading="lazy" decoding="async" /></div>
-            <div class="mosaic-cell"><img src="assets/ch2-padlocks.webp" alt="" loading="lazy" decoding="async" /></div>
-            <div class="mosaic-cell"><img src="assets/manga-chess-boy.webp" alt="" loading="lazy" decoding="async" /></div>
-            <div class="mosaic-cell"><img src="assets/ch5-coffee.webp" alt="" loading="lazy" decoding="async" /></div>
-            <div class="mosaic-cell"><img src="assets/manga-smoker.webp" alt="" loading="lazy" decoding="async" /></div>
-            <div class="mosaic-cell"><img src="assets/manga-cafe-owner.webp" alt="" loading="lazy" decoding="async" /></div>
-            <div class="mosaic-cell"><img src="assets/ch4-park.webp" alt="" loading="lazy" decoding="async" /></div>
-          </div>
-        </div>
-        <div class="narration narration--light reveal">
-          <p>I remembered sitting with my wife and daughter at the dinner table. On the day we said goodbye, my daughter was seven—she must be getting ready for university now.</p>
-          <p>Whenever I called from the barracks, she talked endlessly about her days, about how she was always writing about me in the school paper. She had asked if she could introduce me to her best friend when I got back.</p>
-        </div>
-      </div>
-
-      <!-- Twilight house doorway -->
-      <div class="frameless-row frameless-row--reverse beat--trigger" data-effect="tinnitus-build">
+      <!-- The house doorway: reality breaks through -->
+      <div class="manga-pair beat--trigger" data-effect="tinnitus-build">
         <div class="narration narration--light reveal">
           <p>The bus stopped and everyone filed out. I walked toward my house, struggling a little to get my bearings—so many of the houses had changed.</p>
           <p>When I was still a few dozen meters away, I saw him: the same officer who had handed me the papers to sign that morning.</p>
           <p>My wife and daughter stepped out the front door. Seconds later, both of them broke down crying as the officer held out a torn uniform.</p>
         </div>
-        <div class="frameless-art frameless-art--tall reveal">
-          <img class="ink-cutout-dark" src="assets/ch6-house.webp" alt="Twilight doorway with officer holding a torn uniform" loading="lazy" decoding="async" />
+        <div class="manga-art manga-art--tall reveal">
+          <img class="ink-on-dark" src="assets/ch6-house.webp" alt="Twilight doorway with officer holding a torn uniform" loading="lazy" decoding="async" />
         </div>
       </div>
 
-      <!-- RULE 1 on dark: Frameless empty torn sleeve directly on page -->
-      <div class="frameless-row">
-        <div class="frameless-art frameless-art--small reveal">
-          <img class="ink-cutout-dark" src="assets/ch6-sleeve.webp" alt="Empty torn military coat sleeve" loading="lazy" decoding="async" />
+      <!-- The empty sleeve -->
+      <div class="manga-pair manga-pair--reverse">
+        <div class="manga-art manga-art--small reveal">
+          <img class="ink-on-dark" src="assets/ch6-sleeve.webp" alt="Empty torn military coat sleeve" loading="lazy" decoding="async" />
         </div>
         <div class="narration narration--light reveal">
           <p>I shouted again and again to call out to them, but no sound left my throat. I tried to wave my hand, but I couldn’t move it.</p>
@@ -369,38 +297,30 @@
       </div>
     </section>
 
-    <!-- ==================== CHAPTER 7: MEMORY COLLAPSE & THE FOREST ==================== -->
+    <!-- ==================== CHAPTER 7: THE FOREST (REALITY & BLOOD) ==================== -->
     <section id="scene-7" class="band band--abyss" data-scene="7">
 
-      <div class="manga-flow">
+      <div class="manga-flow beat--trigger" data-effect="forest-wake">
         <p class="finale-line reveal">My vision began to blur.</p>
         <p class="finale-line reveal">Seconds later, the bad taste of the cigarette returned—no, <em class="blood-word">the taste of blood.</em></p>
       </div>
 
-      <!-- Progressively blurred memory-collapse flashes AFTER text and BEFORE opening his eyes -->
-      <div class="memory-collapse" aria-hidden="true">
-        <div class="blur-flash blur-flash--1 reveal"><img src="assets/ch1-station-morning.webp" alt="" loading="lazy" decoding="async" /></div>
-        <div class="blur-flash blur-flash--2 reveal"><img src="assets/manga-river.webp" alt="" loading="lazy" decoding="async" /></div>
-        <div class="blur-flash blur-flash--3 reveal"><img src="assets/manga-officer.webp" alt="" loading="lazy" decoding="async" /></div>
-        <div class="blur-flash blur-flash--4 reveal"><img src="assets/manga-chess-boy.webp" alt="" loading="lazy" decoding="async" /></div>
-        <div class="blur-flash blur-flash--5 reveal"><img src="assets/manga-family-dinner.webp" alt="" loading="lazy" decoding="async" /></div>
-        <div class="blur-flash blur-flash--6 reveal"><img src="assets/ch6-house.webp" alt="" loading="lazy" decoding="async" /></div>
+      <div class="manga-wide manga-wide--dark reveal">
+        <img class="ink-on-dark canopy-motion" src="assets/ch7-forest.webp" alt="Looking up through dark pine treetops at circling crows with crimson ink splatter" loading="lazy" decoding="async" />
       </div>
 
-      <!-- RULE 2: Slanted bordered forest canopy strip -> triggers top-down blood drip -->
-      <div class="strip-sequence beat--trigger" data-effect="forest-wake">
-        <div class="manga-strip manga-strip--dark manga-strip--tilt-right reveal">
-          <img class="canopy-motion" src="assets/ch7-forest.webp" alt="Looking up through dark pine treetops at circling crows" loading="lazy" decoding="async" />
-        </div>
+      <div class="manga-flow">
         <p class="narration narration--light narration--center reveal">I opened my eyes to crows circling overhead in the middle of a forest. I shifted my gaze toward my arm and saw blood pouring endlessly from the severed stump.</p>
       </div>
 
       <div class="dread-space">
         <p class="stage-note stage-note--dark reveal">A soldier noticed me move and shouted:</p>
-        <div class="speech-bubble speech-bubble--dark reveal">
+        <div class="manga-speech manga-speech--final reveal">
+          <span class="speaker-tag">Soldier</span>
           <p class="shout-line">“Sir—another one’s alive.”</p>
         </div>
-        <div class="speech-bubble speech-bubble--dark speech-bubble--dark-reply reveal">
+        <div class="manga-speech manga-speech--final reveal">
+          <span class="speaker-tag">Officer</span>
           <p class="order-line">“Kill him.”</p>
         </div>
       </div>
