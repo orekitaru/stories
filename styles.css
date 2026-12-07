@@ -540,7 +540,7 @@ body.is-blackout .audio-toggle {
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: grayscale(1) contrast(1.22);
+  filter: contrast(1.08);
 }
 
 .caption-box--quad-top {
