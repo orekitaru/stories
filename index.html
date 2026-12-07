@@ -3,404 +3,430 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Soldier’s Return</title>
+  <title>Soldier’s Return — Interactive Graphic Novel</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Inter:wght@300;400&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-active-scene="0">
 
+  <!-- Paper Grain Filter -->
   <svg class="svg-defs" aria-hidden="true">
     <defs>
       <filter id="paper-grain">
-        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="4" stitchTiles="stitch" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" stitchTiles="stitch" />
         <feColorMatrix type="saturate" values="0" />
       </filter>
     </defs>
   </svg>
 
-  <!-- Minimal Sound Icon Toggle (Top Right) -->
-  <button id="sound-toggle" class="sound-icon-btn" type="button" aria-pressed="false" aria-label="Toggle sound">
-    <svg class="icon-sound-on" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-    </svg>
-    <svg class="icon-sound-off" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-      <line x1="22" y1="9" x2="16" y2="15" />
-      <line x1="16" y1="9" x2="22" y2="15" />
-    </svg>
-  </button>
-
-  <canvas id="atmosphere-canvas" class="atmosphere-canvas" aria-hidden="true"></canvas>
-  <div class="paper-texture" aria-hidden="true"></div>
+  <!-- Live Full-Viewport Atmospheric Stage (3D Wind Ribbons & Crows) -->
+  <canvas id="stage-canvas" class="stage-canvas" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
   <div id="crimson-pulse" class="crimson-overlay" aria-hidden="true"></div>
 
-  <!-- Viscous Blood Dripping From Top of Screen (Chapter VII — persists even scrolling up) -->
+  <!-- Top-Down Blood Drip (Chapter VII Finale) -->
   <div id="blood-drip" class="blood-drip" aria-hidden="true">
     <div class="blood-mass"></div>
     <svg class="blood-edge" viewBox="0 0 1200 220" preserveAspectRatio="none">
-      <path fill="#6d090b" d="M0,0 L1200,0 L1200,32 C1170,32 1165,118 1142,118 C1118,118 1114,44 1082,44 C1050,44 1042,165 1018,165 C994,165 988,52 952,52 C918,52 912,135 886,135 C860,135 854,38 818,38 C782,38 776,198 748,198 C720,198 712,58 672,58 C634,58 626,142 598,142 C570,142 562,40 524,40 C486,40 480,176 452,176 C424,176 416,50 378,50 C340,50 332,126 306,126 C280,126 272,36 234,36 C196,36 188,188 160,188 C132,188 124,48 86,48 C50,48 42,122 18,122 C6,122 0,72 0,34 Z" />
+      <path fill="#7a0a0d" d="M0,0 L1200,0 L1200,32 C1170,32 1165,118 1142,118 C1118,118 1114,44 1082,44 C1050,44 1042,165 1018,165 C994,165 988,52 952,52 C918,52 912,135 886,135 C860,135 854,38 818,38 C782,38 776,198 748,198 C720,198 712,58 672,58 C634,58 626,142 598,142 C570,142 562,40 524,40 C486,40 480,176 452,176 C424,176 416,50 378,50 C340,50 332,126 306,126 C280,126 272,36 234,36 C196,36 188,188 160,188 C132,188 124,48 86,48 C50,48 42,122 18,122 C6,122 0,72 0,34 Z" />
     </svg>
   </div>
 
   <div id="blackout-curtain" class="blackout-curtain" aria-hidden="true"></div>
 
+  <!-- Adaptive Persistent Chrome (Santioni Spirits style: mix-blend-mode: difference) -->
+  <div class="chrome-brand" aria-hidden="true">
+    <span class="brand-mark">SR</span>
+    <span class="brand-name">SOLDIER’S RETURN</span>
+  </div>
+
+  <!-- Custom Crimson Brushstroke Vertical Scrollbar (Right Edge) -->
+  <div class="brush-scrollbar" aria-hidden="true">
+    <div id="brush-thumb" class="brush-thumb"></div>
+  </div>
+
+  <!-- Santioni 4-Bar Adaptive Audio Toggle (Bottom-Right, mix-blend-mode: difference) -->
+  <button id="sound-toggle" class="audio-toggle" type="button" aria-pressed="false" aria-label="Toggle soundscape">
+    <svg viewBox="0 0 24 20" width="24" height="20" aria-hidden="true">
+      <rect class="bar bar-1" x="2"  y="12" width="3" height="6" rx="1.5" fill="currentColor" />
+      <rect class="bar bar-2" x="8"  y="6"  width="3" height="12" rx="1.5" fill="currentColor" />
+      <rect class="bar bar-3" x="14" y="9"  width="3" height="9" rx="1.5" fill="currentColor" />
+      <rect class="bar bar-4" x="20" y="13" width="3" height="5" rx="1.5" fill="currentColor" />
+    </svg>
+  </button>
+
   <main id="story" class="story">
 
-    <!-- ==================== OPENING BLACK SCREEN (SCROLL + ARROW ONLY) ==================== -->
-    <section id="scene-0" class="opener-black" data-scene="0" aria-label="Start">
-      <div class="opener-scroll-cue">
-        <span class="opener-scroll-word">SCROLL</span>
-        <svg class="opener-arrow" viewBox="0 0 24 36" width="22" height="34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="12" y1="2" x2="12" y2="30" />
-          <polyline points="5 24 12 31 19 24" />
-        </svg>
+    <!-- ==================== BEAT 0: WANDER HERO (CHARCOAL VOID + WIND RIBBONS) ==================== -->
+    <section id="scene-0" class="section-hero" data-scene="0">
+      <div class="hero-inner tilt-target">
+        <p class="hero-kicker">SOCHI · TEN YEARS AFTER</p>
+        <h1 class="hero-title">SOLDIER’S<br />RETURN</h1>
+        <div class="hero-scroll">
+          <span class="hero-scroll-label">SCROLL</span>
+          <svg class="hero-arrow" viewBox="0 0 24 36" width="20" height="32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <line x1="12" y1="2" x2="12" y2="30" />
+            <polyline points="5 24 12 31 19 24" />
+          </svg>
+        </div>
       </div>
+
+      <!-- Jagged Cream Paper Horizon rising from bottom (exact Santioni WanderUI transition) -->
+      <svg class="horizon-wipe horizon-wipe--to-cream" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#f4f4f1" d="M0,130 L0,78 L84,64 L162,88 L268,46 L390,74 L488,36 L612,68 L735,28 L860,62 L978,38 L1095,72 L1212,42 L1338,66 L1440,52 L1440,130 Z" />
+      </svg>
     </section>
 
-    <!-- ==================== CHAPTER 1: SOCHI STATION (CALM DREAM) ==================== -->
-    <section id="scene-1" class="band band--white" data-scene="1">
+    <!-- ==================== CHAPTER I: SOCHI STATION (CREAM COMIC CANVAS) ==================== -->
+    <section id="scene-1" class="comic-band comic-band--cream" data-scene="1">
 
-      <!-- Calm sunlit manga opening plate (stands on its own, NOT a text wallpaper) -->
-      <div class="manga-wide reveal">
-        <img class="ink-on-white" src="assets/ch1-station-morning.webp" alt="Peaceful morning at Sochi train station" fetchpriority="high" decoding="async" />
-      </div>
-
-      <div class="manga-flow">
-        <p class="narration narration--center reveal">The train pulled into Sochi.</p>
-        <p class="narration narration--left reveal">I stepped onto the platform with the rest of my comrades, the heavy thud of our military boots blending into the clamor of disembarking passengers.</p>
-      </div>
-
-      <!-- Medium melted illustration alongside narration -->
-      <div class="manga-pair">
-        <div class="narration reveal">
-          <p>It was the first time I had seen the station in ten years. We had been conscripted and shipped out from this very place when I was still in my twenties. There had been more of us then than were standing here today.</p>
-          <p>The station had grown much larger, yet it was just as loud as I had left it. It was one of the few times since my conscription that I had seen so many children—parents hurrying after them across the concourse—while a few young men stood smoking in a corner.</p>
-        </div>
-        <div class="manga-art manga-art--medium reveal">
-          <img class="ink-on-white" src="assets/ch1-boots.webp" alt="Combat boots stepping onto wet concrete" loading="lazy" decoding="async" />
-        </div>
-      </div>
-
-      <!-- Manga-Style Dialogue Exchange -->
-      <div class="manga-dialogue">
-        <p class="narration narration--left reveal">I asked one of them for a cigarette and stood beside him. He lit it and handed it over. Noticing my uniform, he spoke:</p>
-
-        <div class="manga-speech manga-speech--other reveal">
-          <span class="speaker-tag">Young man</span>
-          <p>“The guys my age were drafted two months ago. I’m the only breadwinner in my family, so I stayed behind. It must be hard out there.”</p>
-        </div>
-
-        <div class="manga-speech manga-speech--self reveal">
-          <span class="speaker-tag">Me</span>
-          <p>“It is. Not because of the drills, or the battles, or the strict protocols. It’s the distance.”</p>
-          <p>“I haven’t seen this city or its people in years. Everyone here must have changed.”</p>
-        </div>
-      </div>
-
-      <!-- DREAM GLITCH #1: Sudden dark cut on the blood-tasting cigarette (ONLY red in first half) -->
-      <div class="glitch-cut beat--trigger" data-effect="blood-taste">
-        <div class="glitch-pair">
-          <div class="manga-art manga-art--medium reveal">
-            <img class="ink-on-dark" src="assets/ch1-cigarette.webp" alt="Weathered hand holding a cigarette with a crimson ember" loading="lazy" decoding="async" />
+      <!-- BEAT 1 (Santioni ProfileUI): Centered Tall Narrow 3:5 Portrait Panel + Overlapping Caption -->
+      <div class="beat beat--profile">
+        <div class="panel-wrap panel-wrap--profile tilt-target reveal">
+          <div class="comic-panel comic-panel--tall">
+            <img src="assets/ch1-boots.webp" alt="Muddy military combat boots stepping onto a wet platform" fetchpriority="high" decoding="async" />
           </div>
-          <div class="glitch-text reveal">
-            <p>I took a drag. It tasted terrible—<em class="blood-word">like there was blood in my mouth.</em></p>
-            <p class="glitch-aside">I stubbed it out quickly. The young man noticed and joked:</p>
-            <div class="manga-speech manga-speech--dark-other">
-              <span class="speaker-tag">Young man</span>
-              <p>“Maybe the cigarettes changed too.”</p>
+          <div class="caption-box caption-box--overlap-right">
+            THE TRAIN PULLED INTO SOCHI. THE HEAVY THUD OF OUR MILITARY BOOTS BLENDED INTO THE CLAMOR OF DISEMBARKING PASSENGERS.
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 2 (Santioni ApproachUI): Wide Landscape Panel + Frame-Breaking Ink + Overlapping Caption -->
+      <div class="beat beat--approach">
+        <div class="panel-wrap panel-wrap--wide tilt-target reveal">
+          <div class="comic-panel comic-panel--wide">
+            <img src="assets/ch1-station-morning.webp" alt="Sunlit morning at Sochi train station" loading="lazy" decoding="async" />
+          </div>
+          <div class="caption-box caption-box--overlap-top-left">
+            IT WAS THE FIRST TIME I HAD SEEN THE STATION IN TEN YEARS. THERE HAD BEEN MORE OF US THEN THAN WERE STANDING HERE TODAY.
+          </div>
+          <div class="caption-box caption-box--overlap-bottom-right">
+            PARENTS HURRIED AFTER THEIR CHILDREN ACROSS THE CONCOURSE, WHILE A FEW YOUNG MEN STOOD SMOKING IN A CORNER.
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 3 (Santioni NearUI): Angled Trapezoidal Perspective Panel + Smoker Dialogue -->
+      <div class="beat beat--trapezoid">
+        <div class="trapezoid-stage reveal">
+          <div class="trapezoid-panel tilt-target">
+            <img src="assets/manga-smoker.webp" alt="Calm smiling young Russian man offering a cigarette" loading="lazy" decoding="async" />
+          </div>
+          <div class="dialogue-stack">
+            <div class="caption-box caption-box--dialogue">
+              “THE GUYS MY AGE WERE DRAFTED TWO MONTHS AGO. I’M THE ONLY BREADWINNER IN MY FAMILY, SO I STAYED BEHIND. IT MUST BE HARD OUT THERE.”
             </div>
-            <div class="manga-speech manga-speech--dark-self">
-              <span class="speaker-tag">Me</span>
-              <p>“We smoked out there as well—constantly. But the barracks only stocked the cheap kind. Maybe it ruined my taste.”</p>
+            <div class="caption-box caption-box--reply">
+              “IT IS. NOT BECAUSE OF THE DRILLS OR THE BATTLES. IT’S THE DISTANCE. EVERYONE HERE MUST HAVE CHANGED.”
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Calm returns immediately -->
-      <div class="manga-flow">
-        <p class="narration narration--right reveal">A voice called out. The officer-in-charge stood by the station doors, reading our names one by one so each of us could board a taxi to headquarters.</p>
-      </div>
-    </section>
-
-    <!-- ==================== CHAPTER 2: THE ROAD (CALM WITH CROW GLITCH) ==================== -->
-    <section id="scene-2" class="band band--white" data-scene="2">
-
-      <div class="manga-wide reveal">
-        <img class="ink-on-white ink-soft-bw" src="assets/ch2-taxi.webp" alt="View from a taxi window passing a misty river" loading="lazy" decoding="async" />
-      </div>
-
-      <div class="manga-flow">
-        <p class="narration narration--left reveal">On the way to headquarters, I spent the whole ride looking out the window. We crossed the river. Families sat along the banks; lovers were clipping padlocks to the railing, just as we used to in our youth.</p>
-      </div>
-
-      <!-- Small intimate spot drawing of padlocks -->
-      <div class="manga-pair manga-pair--reverse">
-        <div class="manga-art manga-art--small reveal">
-          <img class="ink-on-white" src="assets/ch2-padlocks.webp" alt="Padlocks clipped to a misty river bridge railing" loading="lazy" decoding="async" />
-        </div>
-        <div class="narration reveal">
-          <p>Next we passed <em>Restoran Karat</em>—where I had held my law school graduation dinner, where my parents and uncles had come in from the village, and where I had first met my wife.</p>
-        </div>
-      </div>
-
-      <!-- DREAM GLITCH #2: The forest & loud crows -->
-      <div class="manga-pair beat--trigger" data-effect="crows-swell">
-        <div class="narration reveal">
-          <p>Then we passed the forest. A shiver ran through me. I didn’t want to look in there.</p>
-          <p>Still, I noticed people enjoying themselves nearby. The streets were spotless—I spotted several street sweepers through the glass—yet the cawing of crows was so loud you could barely hear anything else.</p>
-          <p>I asked the driver to turn up the radio. He told me we were only a minute or two away, so there was no point.</p>
-        </div>
-        <div class="manga-art manga-art--tall reveal">
-          <img class="ink-on-white" src="assets/ch2-crows.webp" alt="Tall pine trees with black crows taking flight" loading="lazy" decoding="async" />
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== CHAPTER 3: HEADQUARTERS (QUIET CALM) ==================== -->
-    <section id="scene-3" class="band band--white" data-scene="3">
-
-      <div class="manga-wide reveal">
-        <img class="ink-on-white" src="assets/ch3-hq.webp" alt="Quiet military headquarters hall" loading="lazy" decoding="async" />
-      </div>
-
-      <div class="manga-flow">
-        <p class="narration narration--left reveal">I stepped inside the headquarters. Soldiers were moving everywhere, yet the place was strangely silent.</p>
-        <p class="narration narration--right reveal">I felt cold, so I sat away from the open gate. A few minutes later, I heard someone calling my name. Even though I answered, he kept calling—maybe because I was sitting too far from the desk. I walked over.</p>
-      </div>
-
-      <!-- Officer dialogue manga-style -->
-      <div class="manga-pair manga-pair--reverse">
-        <div class="manga-art manga-art--tall reveal">
-          <img class="ink-on-white" src="assets/ch3-officer.webp" alt="Officer's hand pointing to a discharge paper" loading="lazy" decoding="async" />
-        </div>
-        <div class="manga-dialogue-col">
-          <p class="narration reveal">I stood before the officer. His face looked familiar, though I couldn’t place him.</p>
-          <div class="manga-speech manga-speech--other reveal">
-            <span class="speaker-tag">Officer</span>
-            <p>“Sign here. And here as well.”</p>
+      <!-- GLITCH BEAT: Dark Ink Cut — The Blood-Tasting Cigarette (Crimson Highlight) -->
+      <div class="beat beat--glitch beat--trigger" data-effect="blood-taste">
+        <div class="panel-wrap panel-wrap--glitch tilt-target reveal">
+          <div class="comic-panel comic-panel--dark-frame">
+            <img src="assets/ch1-cigarette.webp" alt="Weathered hand holding a cigarette with a crimson ember" loading="lazy" decoding="async" />
           </div>
-          <div class="manga-speech manga-speech--self reveal">
-            <span class="speaker-tag">Me</span>
-            <p>“All right.”</p>
+          <div class="caption-box caption-box--overlap-top-left">
+            I TOOK A DRAG. IT TASTED TERRIBLE — LIKE THERE WAS <span class="hl-crimson">BLOOD</span> IN MY MOUTH.
           </div>
-          <div class="manga-speech manga-speech--other manga-speech--gentle reveal">
-            <span class="speaker-tag">Officer</span>
-            <p>“Your service is finished. You can rest now, sir.”</p>
+          <div class="caption-box caption-box--overlap-bottom-right">
+            “MAYBE THE CIGARETTES CHANGED TOO.” — “THE BARRACKS ONLY STOCKED THE CHEAP KIND. MAYBE IT RUINED MY TASTE.”
           </div>
-          <p class="narration reveal">He called the next name, and I walked away without asking for his name or service number.</p>
+        </div>
+        <p class="editorial-note reveal">A voice called out by the station doors, reading our names one by one so each of us could board a taxi to military headquarters.</p>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER II: THE ROAD (TARGETUI 2x2 QUAD + CENTER CIRCLE!) ==================== -->
+    <section id="scene-2" class="comic-band comic-band--cream" data-scene="2">
+
+      <div class="beat beat--quad beat--trigger" data-effect="crows-swell">
+        <div class="quad-stage reveal">
+          <!-- 2x2 Quad Comic Grid -->
+          <div class="quad-grid">
+            <div class="quad-cell">
+              <img src="assets/manga-river.webp" alt="Sunlit Sochi river and families" loading="lazy" decoding="async" />
+            </div>
+            <div class="quad-cell">
+              <img src="assets/ch2-padlocks.webp" alt="Lovers' padlocks on bridge railing" loading="lazy" decoding="async" />
+            </div>
+            <div class="quad-cell">
+              <img src="assets/ch2-taxi.webp" alt="Rain-streaked taxi window" loading="lazy" decoding="async" />
+            </div>
+            <div class="quad-cell">
+              <img src="assets/ch2-crows.webp" alt="Dark pine forest with crows" loading="lazy" decoding="async" />
+            </div>
+          </div>
+
+          <!-- Signature Santioni Giant Circular Portal Cutout Piercing Dead Center! -->
+          <div class="quad-portal tilt-target">
+            <img src="assets/ch2-crows.webp" alt="Crows bursting from pine trees" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="caption-box caption-box--quad-top">
+            WE CROSSED THE RIVER — LOVERS CLIPPING PADLOCKS, RESTORAN KARAT WHERE I MET MY WIFE — THEN WE PASSED THE FOREST.
+          </div>
+          <div class="caption-box caption-box--quad-bottom">
+            A SHIVER RAN THROUGH ME. THE CAWING OF <span class="hl-crimson">CROWS</span> WAS SO LOUD YOU COULD BARELY HEAR ANYTHING ELSE.
+          </div>
+        </div>
+        <p class="editorial-note reveal">I asked the driver to turn up the radio. He told me we were only a minute or two away, so there was no point.</p>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER III: HEADQUARTERS (CATHEDRALUI INSET-OVER-WIDE) ==================== -->
+    <section id="scene-3" class="comic-band comic-band--cream" data-scene="3">
+
+      <div class="beat beat--cathedral">
+        <div class="cathedral-stage reveal">
+          <!-- Wide Grand Hall Panel -->
+          <div class="comic-panel comic-panel--wide tilt-target">
+            <img src="assets/ch3-hq.webp" alt="Eerily silent military headquarters hall" loading="lazy" decoding="async" />
+          </div>
+
+          <!-- Overlapping Inset Close-Up Panel breaking the gutter -->
+          <div class="cathedral-inset">
+            <img src="assets/ch3-officer.webp" alt="Officer's hand pointing to a discharge paper" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="caption-box caption-box--cathedral">
+            SOLDIERS WERE MOVING EVERYWHERE, YET THE PLACE WAS STRANGELY SILENT. EVEN WHEN I ANSWERED MY NAME, HE KEPT CALLING.
+          </div>
+        </div>
+      </div>
+
+      <!-- Calm Officer Portrait & Rest Line -->
+      <div class="beat beat--profile">
+        <div class="panel-wrap panel-wrap--officer tilt-target reveal">
+          <div class="comic-panel comic-panel--square">
+            <img src="assets/manga-officer.webp" alt="Calm, gentle military officer looking up from his desk" loading="lazy" decoding="async" />
+          </div>
+          <div class="caption-box caption-box--overlap-top-left">
+            “SIGN HERE. AND HERE AS WELL.” — “ALL RIGHT.”
+          </div>
+          <div class="caption-box caption-box--overlap-bottom-right caption-box--statement">
+            “YOUR SERVICE IS FINISHED. YOU CAN <span class="hl-crimson">REST</span> NOW, SIR.”
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== CHAPTER 4: CHESS IN THE PARK (CALM AFTERNOON) ==================== -->
-    <section id="scene-4" class="band band--white" data-scene="4">
+    <!-- ==================== CHAPTER IV: CHESS IN THE PARK ==================== -->
+    <section id="scene-4" class="comic-band comic-band--cream" data-scene="4">
 
-      <div class="manga-wide reveal">
-        <img class="ink-on-white" src="assets/ch4-park.webp" alt="Quiet autumn park path" loading="lazy" decoding="async" />
-      </div>
-
-      <div class="manga-flow">
-        <p class="narration narration--left reveal">I knew the bus wouldn’t arrive until evening, so I wandered into a nearby park. A few young men were playing chess, and I stopped to watch. One of them invited me to a game.</p>
-      </div>
-
-      <!-- Small spot illustration of knocked-over pawns -->
-      <div class="manga-pair beat--trigger" data-effect="chess-clack">
-        <div class="narration reveal">
-          <p class="memory-blur">I remember winning, though I can’t remember how I moved the pieces.</p>
-          <p>All I remember is the boy across from me sacrificing his pawns recklessly. When I asked him why, he told me it was a new style that had recently caught on.</p>
-        </div>
-        <div class="manga-art manga-art--small reveal">
-          <img class="ink-on-white" src="assets/ch4-chess.webp" alt="Wooden chess pawns on a park board" loading="lazy" decoding="async" />
+      <div class="beat beat--approach beat--trigger" data-effect="chess-clack">
+        <div class="panel-wrap panel-wrap--wide tilt-target reveal">
+          <div class="comic-panel comic-panel--wide">
+            <img src="assets/ch4-park.webp" alt="Quiet autumn park path" loading="lazy" decoding="async" />
+          </div>
+          <div class="park-inset">
+            <img src="assets/manga-chess-boy.webp" alt="Cheerful young man smiling over chessboard" loading="lazy" decoding="async" />
+          </div>
+          <div class="caption-box caption-box--overlap-bottom-left">
+            I REMEMBER WINNING, THOUGH I CAN’T REMEMBER HOW I MOVED THE PIECES. HE SACRIFICED HIS PAWNS RECKLESSLY — A NEW STYLE, HE SAID.
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== CHAPTER 5: THE CAFÉ & NEWSPAPER ==================== -->
-    <section id="scene-5" class="band band--white-to-dark" data-scene="5">
+    <!-- ==================== CHAPTER V: THE CAFÉ & HANDUI INTERACTIVE NEWSPAPER ==================== -->
+    <section id="scene-5" class="comic-band comic-band--cream" data-scene="5">
 
-      <div class="manga-wide reveal">
-        <img class="ink-on-white" src="assets/ch5-cafe.webp" alt="Quiet Sochi neighborhood café" loading="lazy" decoding="async" />
-      </div>
-
-      <!-- Small isolated coffee cup spot melted seamlessly onto white paper -->
-      <div class="manga-pair">
-        <div class="narration reveal">
-          <p>I said goodbye to the boys and walked into a café to order a cup of coffee. I hadn’t tasted coffee in years—at the front, all they ever served was black tea.</p>
-          <p>After the first cup, a shiver ran through my body. The taste that had carried me through all my years of university flooded back. I went up to the owner and praised it so warmly that my enthusiasm took him by surprise.</p>
+      <div class="beat beat--cafe">
+        <div class="cafe-top reveal">
+          <div class="comic-panel comic-panel--small-spot">
+            <img src="assets/ch5-coffee.webp" alt="Steaming coffee cup" loading="lazy" decoding="async" />
+          </div>
+          <p class="editorial-note editorial-note--left">I hadn’t tasted coffee in years—at the front, all they ever served was black tea. After the first cup, the taste that carried me through university flooded back.</p>
         </div>
-        <div class="manga-art manga-art--small reveal">
-          <img class="ink-on-white" src="assets/ch5-coffee.webp" alt="Steaming porcelain coffee cup" loading="lazy" decoding="async" />
-        </div>
-      </div>
 
-      <!-- DREAM GLITCH #3: Authentic Multi-Column Broadsheet Newspaper -->
-      <div class="newspaper-stage">
-        <p class="stage-note reveal">Afterward, I picked up a newspaper.</p>
+        <!-- Santioni HandUI Interactive Tether + Authentic 3-Column Tearable Broadsheet -->
+        <div class="newspaper-stage reveal">
+          <div class="tether-control" id="tear-control" role="button" tabindex="0" aria-label="Tap to tear the newspaper">
+            <span class="tether-circle">TAP<br />+<br />TEAR</span>
+            <span class="tether-line" aria-hidden="true"></span>
+            <span class="tether-dot" aria-hidden="true"></span>
+          </div>
 
-        <div id="newspaper" class="newspaper reveal" role="button" tabindex="0" aria-label="Tear the newspaper in half">
-          <div class="newspaper-half newspaper-half--left">
-            <div class="paper-sheet">
-              <div class="paper-top-meta">
-                <span>EST. 1954 · SOCHI EDITION</span>
-                <span>NO. 4,812</span>
-                <span>15 KOPEKS</span>
+          <div id="newspaper" class="newspaper" role="button" tabindex="0" aria-label="Tear the newspaper in half">
+            <div class="newspaper-half newspaper-half--left">
+              <div class="paper-sheet">
+                <div class="paper-top-meta">
+                  <span>EST. 1954 · SOCHI EDITION</span>
+                  <span>NO. 4,812</span>
+                  <span>15 KOPEKS</span>
+                </div>
+                <div class="paper-masthead">THE DAILY CHRONICLE</div>
+                <div class="paper-double-rule"></div>
+                <h3 class="paper-headline">RUSSIA DEFEATED AT THE EASTERN LINE</h3>
+                <p class="paper-deck">Final ridge lost after three days of heavy shelling; northern forest regiments unaccounted for</p>
+                <div class="paper-cols">
+                  <div class="paper-col">
+                    <p class="paper-lead"><strong>EASTERN SECTOR —</strong> Official dispatches confirmed early Tuesday that defensive positions along the Eastern Line collapsed shortly before dawn.</p>
+                    <p class="paper-copy">Field hospitals in the south remain overwhelmed as transport trains return fewer than half the deployed roster.</p>
+                  </div>
+                  <div class="paper-col">
+                    <img class="paper-halftone" src="assets/ch2-crows.webp" alt="" />
+                    <span class="paper-caption">Fig. 1 — Pine ridge east of the river.</span>
+                  </div>
+                  <div class="paper-col">
+                    <p class="paper-side-head">LOCAL &amp; SOCIETY</p>
+                    <p class="paper-copy">• Harbor promenade reopens for autumn strolls.</p>
+                    <p class="paper-copy">• <em>Page 6:</em> Actress Elena Morozova spotted leaving Moscow opera.</p>
+                  </div>
+                </div>
               </div>
-              <div class="paper-masthead">THE DAILY CHRONICLE</div>
-              <div class="paper-double-rule"></div>
-              <h3 class="paper-headline">RUSSIA DEFEATED AT THE EASTERN LINE</h3>
-              <p class="paper-deck">Final ridge lost after three days of heavy shelling; northern forest regiments unaccounted for</p>
-              <div class="paper-cols">
-                <div class="paper-col">
-                  <p class="paper-lead"><strong>EASTERN SECTOR —</strong> Official dispatches confirmed early Tuesday that defensive positions along the Eastern Line collapsed shortly before dawn. Remaining units were forced into a full retreat across the pine valley.</p>
-                  <p class="paper-copy">Field hospitals in the south remain overwhelmed as transport trains return fewer than half the deployed roster.</p>
+            </div>
+
+            <div class="newspaper-half newspaper-half--right" aria-hidden="true">
+              <div class="paper-sheet">
+                <div class="paper-top-meta">
+                  <span>EST. 1954 · SOCHI EDITION</span>
+                  <span>NO. 4,812</span>
+                  <span>15 KOPEKS</span>
                 </div>
-                <div class="paper-col paper-col--photo">
-                  <img class="paper-halftone" src="assets/ch2-crows.webp" alt="" />
-                  <span class="paper-caption">Fig. 1 — Pine ridge east of the river, morning after the engagement.</span>
-                </div>
-                <div class="paper-col">
-                  <p class="paper-side-head">LOCAL &amp; SOCIETY</p>
-                  <p class="paper-copy">• Harbor promenade reopens for autumn evening strolls.</p>
-                  <p class="paper-copy">• <em>Inside, p. 6:</em> Actress Elena Morozova spotted leaving Moscow opera with unnamed industrialist.</p>
+                <div class="paper-masthead">THE DAILY CHRONICLE</div>
+                <div class="paper-double-rule"></div>
+                <h3 class="paper-headline">RUSSIA DEFEATED AT THE EASTERN LINE</h3>
+                <p class="paper-deck">Final ridge lost after three days of heavy shelling; northern forest regiments unaccounted for</p>
+                <div class="paper-cols">
+                  <div class="paper-col">
+                    <p class="paper-lead"><strong>EASTERN SECTOR —</strong> Official dispatches confirmed early Tuesday that defensive positions along the Eastern Line collapsed shortly before dawn.</p>
+                    <p class="paper-copy">Field hospitals in the south remain overwhelmed as transport trains return fewer than half the deployed roster.</p>
+                  </div>
+                  <div class="paper-col">
+                    <img class="paper-halftone" src="assets/ch2-crows.webp" alt="" />
+                    <span class="paper-caption">Fig. 1 — Pine ridge east of the river.</span>
+                  </div>
+                  <div class="paper-col">
+                    <p class="paper-side-head">LOCAL &amp; SOCIETY</p>
+                    <p class="paper-copy">• Harbor promenade reopens for autumn strolls.</p>
+                    <p class="paper-copy">• <em>Page 6:</em> Actress Elena Morozova spotted leaving Moscow opera.</p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+        </div>
 
-          <div class="newspaper-half newspaper-half--right" aria-hidden="true">
-            <div class="paper-sheet">
-              <div class="paper-top-meta">
-                <span>EST. 1954 · SOCHI EDITION</span>
-                <span>NO. 4,812</span>
-                <span>15 KOPEKS</span>
-              </div>
-              <div class="paper-masthead">THE DAILY CHRONICLE</div>
-              <div class="paper-double-rule"></div>
-              <h3 class="paper-headline">RUSSIA DEFEATED AT THE EASTERN LINE</h3>
-              <p class="paper-deck">Final ridge lost after three days of heavy shelling; northern forest regiments unaccounted for</p>
-              <div class="paper-cols">
-                <div class="paper-col">
-                  <p class="paper-lead"><strong>EASTERN SECTOR —</strong> Official dispatches confirmed early Tuesday that defensive positions along the Eastern Line collapsed shortly before dawn. Remaining units were forced into a full retreat across the pine valley.</p>
-                  <p class="paper-copy">Field hospitals in the south remain overwhelmed as transport trains return fewer than half the deployed roster.</p>
-                </div>
-                <div class="paper-col paper-col--photo">
-                  <img class="paper-halftone" src="assets/ch2-crows.webp" alt="" />
-                  <span class="paper-caption">Fig. 1 — Pine ridge east of the river, morning after the engagement.</span>
-                </div>
-                <div class="paper-col">
-                  <p class="paper-side-head">LOCAL &amp; SOCIETY</p>
-                  <p class="paper-copy">• Harbor promenade reopens for autumn evening strolls.</p>
-                  <p class="paper-copy">• <em>Inside, p. 6:</em> Actress Elena Morozova spotted leaving Moscow opera with unnamed industrialist.</p>
-                </div>
-              </div>
-            </div>
+        <div class="cafe-bottom reveal">
+          <div class="comic-panel comic-panel--small-spot">
+            <img src="assets/manga-cafe-owner.webp" alt="Kind older café owner smiling" loading="lazy" decoding="async" />
           </div>
-          <span class="paper-prompt" id="paper-prompt">tap to tear</span>
+          <p class="editorial-note editorial-note--left">The moment I read it, I tore the paper in half—that was my very last battle before coming home, and we had won it decisively. The café owner only smiled and said he kept it for his wife, who liked reading celebrity gossip.</p>
+        </div>
+      </div>
+
+      <!-- Jagged Torn Horizon dropping from Cream Paper into Dark Night (Chapter VI) -->
+      <svg class="horizon-wipe horizon-wipe--to-dark" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#121214" d="M0,130 L0,64 L118,92 L245,42 L370,76 L510,34 L640,84 L790,38 L920,78 L1075,30 L1210,72 L1340,48 L1440,68 L1440,130 Z" />
+      </svg>
+    </section>
+
+    <!-- ==================== CHAPTER VI: THE BUS & THE HOUSE (ANTIGRAVITYUI SPLIT) ==================== -->
+    <section id="scene-6" class="comic-band comic-band--night" data-scene="6">
+
+      <div class="beat beat--split-tier">
+        <!-- Top Tier: Bus & Warm Family Memory -->
+        <div class="panel-wrap panel-wrap--wide tilt-target reveal">
+          <div class="comic-panel comic-panel--dark-frame comic-panel--wide">
+            <img class="vehicle-motion" src="assets/ch6-bus.webp" alt="Evening bus window" loading="lazy" decoding="async" />
+          </div>
+          <div class="memory-inset">
+            <img src="assets/manga-family-dinner.webp" alt="Memory of smiling wife and 7-year-old daughter at dinner" loading="lazy" decoding="async" />
+          </div>
+          <div class="caption-box caption-box--overlap-top-left">
+            I RESTED MY FOREHEAD AGAINST THE BUS GLASS. ON THE DAY WE SAID GOODBYE, MY DAUGHTER WAS SEVEN — SHE MUST BE READY FOR UNIVERSITY NOW.
+          </div>
         </div>
 
-        <p class="narration narration--center reveal">The moment I read it, I tore the paper in half. I knew it had to be some cheap tabloid—because that battle had been my very last before coming home, and we had won it decisively.</p>
-        <p class="narration narration--right reveal">I told the café owner as much. He only smiled and said he kept it around for his wife, who liked reading celebrity gossip.</p>
+        <!-- Classical Engraved Cornice Divider (Santioni AntiGravityUI signature) -->
+        <div class="cornice-divider" aria-hidden="true">
+          <span></span><i>◆</i><span></span>
+        </div>
+
+        <!-- Bottom Tier: The Doorway & Empty Sleeve -->
+        <div class="doorway-stage beat--trigger reveal" data-effect="tinnitus-build">
+          <div class="comic-panel comic-panel--dark-frame comic-panel--doorway tilt-target">
+            <img src="assets/ch6-house.webp" alt="Officer handing a torn uniform to weeping wife and daughter" loading="lazy" decoding="async" />
+          </div>
+          <div class="sleeve-inset">
+            <img src="assets/ch6-sleeve.webp" alt="Empty torn coat sleeve" loading="lazy" decoding="async" />
+          </div>
+          <div class="caption-box caption-box--doorway-top">
+            THE SAME OFFICER FROM THIS MORNING STOOD AT MY DOOR. MY WIFE AND DAUGHTER BROKE DOWN CRYING AS HE HELD OUT A TORN UNIFORM.
+          </div>
+          <div class="caption-box caption-box--doorway-bottom">
+            I SHOUTED, BUT NO SOUND LEFT MY THROAT. I LOOKED DOWN AT MY ARM. <span class="hl-crimson">IT WASN’T THERE.</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== CHAPTER 6: THE BUS & THE HOUSE (THE DREAM CRACKS) ==================== -->
-    <section id="scene-6" class="band band--night" data-scene="6">
+    <!-- ==================== CHAPTER VII: PILLARCRUMBLE / FOREST CLIMAX ==================== -->
+    <section id="scene-7" class="comic-band comic-band--abyss" data-scene="7">
 
-      <div class="manga-wide manga-wide--dark reveal">
-        <img class="ink-on-dark vehicle-motion" src="assets/ch6-bus.webp" alt="Back seat of an evening bus" loading="lazy" decoding="async" />
+      <div class="climax-intro reveal">
+        <p class="climax-display">MY VISION BEGAN TO BLUR.</p>
+        <p class="climax-sub">Seconds later, the bad taste of the cigarette returned — no, <span class="hl-crimson">the taste of blood.</span></p>
       </div>
 
-      <div class="manga-flow">
-        <p class="narration narration--light narration--left reveal">The bus arrived. I climbed aboard and took a seat at the very back, resting my forehead against the glass.</p>
-        <p class="narration narration--light narration--right reveal">I remembered sitting with my wife and daughter at the dinner table. On the day we said goodbye, my daughter was seven—she must be getting ready for university now.</p>
-        <p class="narration narration--light narration--left reveal">Whenever I called from the barracks, she talked endlessly about her days, about how she was always writing about me in the school paper. She had asked if she could introduce me to her best friend when I got back.</p>
-      </div>
-
-      <!-- The house doorway: reality breaks through -->
-      <div class="manga-pair beat--trigger" data-effect="tinnitus-build">
-        <div class="narration narration--light reveal">
-          <p>The bus stopped and everyone filed out. I walked toward my house, struggling a little to get my bearings—so many of the houses had changed.</p>
-          <p>When I was still a few dozen meters away, I saw him: the same officer who had handed me the papers to sign that morning.</p>
-          <p>My wife and daughter stepped out the front door. Seconds later, both of them broke down crying as the officer held out a torn uniform.</p>
-        </div>
-        <div class="manga-art manga-art--tall reveal">
-          <img class="ink-on-dark" src="assets/ch6-house.webp" alt="Twilight doorway with officer holding a torn uniform" loading="lazy" decoding="async" />
-        </div>
-      </div>
-
-      <!-- The empty sleeve -->
-      <div class="manga-pair manga-pair--reverse">
-        <div class="manga-art manga-art--small reveal">
-          <img class="ink-on-dark" src="assets/ch6-sleeve.webp" alt="Empty torn military coat sleeve" loading="lazy" decoding="async" />
-        </div>
-        <div class="narration narration--light reveal">
-          <p>I shouted again and again to call out to them, but no sound left my throat. I tried to wave my hand, but I couldn’t move it.</p>
-          <p class="dread-line">I looked down at my arm.</p>
-          <p class="dread-line">It wasn’t there. There was nothing there at all.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== CHAPTER 7: MEMORY COLLAPSE & THE FOREST ==================== -->
-    <section id="scene-7" class="band band--abyss" data-scene="7">
-
-      <div class="manga-flow">
-        <p class="finale-line reveal">My vision began to blur.</p>
-        <p class="finale-line reveal">Seconds later, the bad taste of the cigarette returned—no, <em class="blood-word">the taste of blood.</em></p>
-      </div>
-
-      <!-- Rapid, progressively blurred dream-memory flashes AFTER the text and BEFORE opening his eyes -->
+      <!-- Progressively Blurred Dream-Collapse Panels -->
       <div class="memory-collapse" aria-hidden="true">
         <div class="blur-flash blur-flash--1 reveal"><img src="assets/ch1-station-morning.webp" alt="" loading="lazy" decoding="async" /></div>
-        <div class="blur-flash blur-flash--2 reveal"><img src="assets/ch2-padlocks.webp" alt="" loading="lazy" decoding="async" /></div>
-        <div class="blur-flash blur-flash--3 reveal"><img src="assets/ch3-officer.webp" alt="" loading="lazy" decoding="async" /></div>
-        <div class="blur-flash blur-flash--4 reveal"><img src="assets/ch4-chess.webp" alt="" loading="lazy" decoding="async" /></div>
+        <div class="blur-flash blur-flash--2 reveal"><img src="assets/manga-river.webp" alt="" loading="lazy" decoding="async" /></div>
+        <div class="blur-flash blur-flash--3 reveal"><img src="assets/manga-officer.webp" alt="" loading="lazy" decoding="async" /></div>
+        <div class="blur-flash blur-flash--4 reveal"><img src="assets/manga-family-dinner.webp" alt="" loading="lazy" decoding="async" /></div>
         <div class="blur-flash blur-flash--5 reveal"><img src="assets/ch6-house.webp" alt="" loading="lazy" decoding="async" /></div>
-        <div class="blur-flash blur-flash--6 reveal"><img src="assets/ch6-sleeve.webp" alt="" loading="lazy" decoding="async" /></div>
       </div>
 
-      <!-- Eyes open -> triggers viscous blood pouring down from top of screen -->
-      <div class="manga-wide manga-wide--dark beat--trigger reveal" data-effect="forest-wake">
-        <img class="ink-on-dark canopy-motion" src="assets/ch7-forest.webp" alt="Looking up through dark pine treetops at circling crows" loading="lazy" decoding="async" />
-      </div>
-
-      <div class="manga-flow">
-        <p class="narration narration--light narration--center reveal">I opened my eyes to crows circling overhead in the middle of a forest. I shifted my gaze toward my arm and saw blood pouring endlessly from the severed stump.</p>
-      </div>
-
-      <div class="dread-space">
-        <p class="stage-note stage-note--dark reveal">A soldier noticed me move and shouted:</p>
-        <div class="manga-speech manga-speech--final reveal">
-          <span class="speaker-tag">Soldier</span>
-          <p class="shout-line">“Sir—another one’s alive.”</p>
+      <!-- Full-Bleed Forest Canopy -> Triggers Top-Down Blood Drip -->
+      <div class="beat beat--colosseum beat--trigger" data-effect="forest-wake">
+        <div class="panel-wrap panel-wrap--wide tilt-target reveal">
+          <div class="comic-panel comic-panel--crimson-frame comic-panel--wide">
+            <img class="canopy-motion" src="assets/ch7-forest.webp" alt="Crows circling overhead in dark pine forest" loading="lazy" decoding="async" />
+          </div>
+          <div class="caption-box caption-box--overlap-top-left">
+            I OPENED MY EYES TO CROWS CIRCLING OVERHEAD IN THE MIDDLE OF A FOREST. <span class="hl-crimson">BLOOD</span> POURED ENDLESSLY FROM MY SEVERED ARM.
+          </div>
         </div>
-        <div class="manga-speech manga-speech--final reveal">
-          <span class="speaker-tag">Officer</span>
-          <p class="order-line">“Kill him.”</p>
-        </div>
+      </div>
+
+      <div class="final-voices reveal">
+        <p class="editorial-note editorial-note--dark">A soldier noticed me move and shouted:</p>
+        <div class="caption-box caption-box--shout">“SIR — ANOTHER ONE’S ALIVE.”</div>
+        <div class="caption-box caption-box--order">“KILL HIM.”</div>
       </div>
 
       <div id="gunshot-trigger" class="gunshot-stage" data-effect="gunshot">
         <p id="gunshot-word" class="gunshot-word">A gunshot.</p>
       </div>
-
-      <footer id="colophon" class="colophon" aria-live="polite">
-        <p class="colophon-title">SOLDIER’S RETURN</p>
-        <button id="replay-btn" class="replay-link" type="button">Read again</button>
-      </footer>
     </section>
 
   </main>
+
+  <!-- Santioni-Style #1d1d1d Colophon Overlay (above blackout curtain so READ AGAIN is always clickable) -->
+  <footer id="colophon" class="colophon" aria-live="polite">
+    <div class="colophon-inner">
+      <div class="colophon-left">
+        <span class="brand-mark">SR</span>
+        <span class="colophon-title">SOLDIER’S RETURN</span>
+      </div>
+      <div class="colophon-right">
+        <button id="replay-btn" class="colophon-link" type="button">READ AGAIN</button>
+      </div>
+    </div>
+  </footer>
 
   <script type="module" src="js/main.js"></script>
 </body>

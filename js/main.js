@@ -1,22 +1,27 @@
 import { Soundscape } from './audio.js';
-import { Atmosphere } from './atmosphere.js';
+import { CanvasStage } from './canvas-stage.js';
 
 const sound = new Soundscape();
-const atmosphere = new Atmosphere(document.getElementById('atmosphere-canvas'));
+const stage = new CanvasStage(document.getElementById('stage-canvas'));
 
 const body = document.body;
 const soundToggleBtn = document.getElementById('sound-toggle');
-const bands = Array.from(document.querySelectorAll('.band, .opener-black'));
+const brushThumb = document.getElementById('brush-thumb');
+const scenes = Array.from(document.querySelectorAll('[data-scene]'));
+const tiltTargets = Array.from(document.querySelectorAll('.tilt-target'));
 const crimsonOverlay = document.getElementById('crimson-pulse');
 const bloodDrip = document.getElementById('blood-drip');
 const newspaper = document.getElementById('newspaper');
+const tearControl = document.getElementById('tear-control');
 const gunshotWord = document.getElementById('gunshot-word');
 const replayBtn = document.getElementById('replay-btn');
 
 let activeScene = 0;
 let gunshotFired = false;
+let lastScrollY = window.scrollY;
 const firedEffects = new Set();
 
+/* ---------- 1. Santioni 4-Bar Adaptive Audio Toggle ---------- */
 function syncSoundUI(isOn) {
   soundToggleBtn.setAttribute('aria-pressed', String(isOn));
 }
@@ -28,11 +33,50 @@ soundToggleBtn.addEventListener('click', async () => {
   } else {
     await sound.enable();
     syncSoundUI(true);
-    // Start with Sochi Station atmosphere if still on the black opener
     sound.setScene(activeScene || 1);
   }
 });
 
+/* ---------- 2. Cursor-Reactive 3D Perspective Tilt (Santioni .tilt) ---------- */
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+      const rx = (-ny * 1.4).toFixed(2);
+      const ry = (nx * 1.6).toFixed(2);
+      tiltTargets.forEach((el) => {
+        el.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+    },
+    { passive: true }
+  );
+}
+
+/* ---------- 3. Custom Crimson Brushstroke Scrollbar + Velocity ---------- */
+let scrollTicking = false;
+window.addEventListener(
+  'scroll',
+  () => {
+    const dy = window.scrollY - lastScrollY;
+    lastScrollY = window.scrollY;
+    stage.pushScrollVelocity(dy);
+
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+      brushThumb.style.height = `${pct}%`;
+      scrollTicking = false;
+    });
+  },
+  { passive: true }
+);
+
+/* ---------- 4. Scene Tracking ---------- */
 function setActiveScene(sceneNum) {
   if (sceneNum === activeScene) return;
   activeScene = sceneNum;
@@ -40,10 +84,10 @@ function setActiveScene(sceneNum) {
 
   const audioScene = sceneNum === 0 ? 1 : sceneNum;
   sound.setScene(audioScene);
-  atmosphere.setScene(sceneNum);
+  stage.setScene(sceneNum);
 }
 
-const bandObserver = new IntersectionObserver(
+const sceneObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -51,15 +95,13 @@ const bandObserver = new IntersectionObserver(
       }
     });
   },
-  { rootMargin: '-35% 0px -35% 0px', threshold: 0 }
+  { rootMargin: '-38% 0px -38% 0px', threshold: 0 }
 );
 
-bands.forEach((band) => bandObserver.observe(band));
+scenes.forEach((s) => sceneObserver.observe(s));
 
-/* Scroll-Driven Animation Fallback */
+/* ---------- 5. Scroll-Driven Animation Fallback ---------- */
 const supportsSDA = CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 if (!supportsSDA && !prefersReducedMotion) {
   document.getElementById('story').classList.add('scroll-fallback');
   const revealObserver = new IntersectionObserver(
@@ -73,7 +115,7 @@ if (!supportsSDA && !prefersReducedMotion) {
   document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 }
 
-/* Narrative Choreography Triggers */
+/* ---------- 6. Narrative Choreography Triggers ---------- */
 const effectObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -89,7 +131,7 @@ const effectObserver = new IntersectionObserver(
       }
 
       if (effect === 'crows-swell') {
-        sound.startCrows(1600, 0.15);
+        sound.startCrows(1650, 0.15);
       }
 
       if (effect === 'chess-clack' && !firedEffects.has('chess-clack')) {
@@ -102,7 +144,6 @@ const effectObserver = new IntersectionObserver(
       }
 
       if (effect === 'forest-wake') {
-        // Blood pours down from the top of the screen and stays filling even if scrolling up
         bloodDrip.classList.add('is-flowing');
       }
 
@@ -116,10 +157,11 @@ const effectObserver = new IntersectionObserver(
 
 document.querySelectorAll('[data-effect]').forEach((el) => effectObserver.observe(el));
 
-/* Interactive Newspaper Tear */
+/* ---------- 7. Interactive HandUI Tether + Broadsheet Newspaper Tear ---------- */
 function tearNewspaper() {
   if (newspaper.classList.contains('is-torn')) return;
   newspaper.classList.add('is-torn');
+  if (tearControl) tearControl.classList.add('is-used');
   sound.playPaperTear();
 }
 
@@ -131,7 +173,17 @@ newspaper.addEventListener('keydown', (e) => {
   }
 });
 
-/* Gunshot Finale */
+if (tearControl) {
+  tearControl.addEventListener('click', tearNewspaper);
+  tearControl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      tearNewspaper();
+    }
+  });
+}
+
+/* ---------- 8. Gunshot Blackout Finale ---------- */
 function triggerGunshotFinale() {
   gunshotFired = true;
   gunshotWord.classList.add('is-visible');
@@ -154,6 +206,7 @@ replayBtn.addEventListener('click', () => {
   bloodDrip.classList.remove('is-flowing');
   gunshotWord.classList.remove('is-visible');
   newspaper.classList.remove('is-torn');
+  if (tearControl) tearControl.classList.remove('is-used');
   window.scrollTo({ top: 0, behavior: 'smooth' });
   setActiveScene(0);
 });
