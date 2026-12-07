@@ -254,6 +254,14 @@ body.is-blackout .blackout-curtain { opacity: 1; }
   color: var(--light);
 }
 
+/* Brief warm white memory flashback inside the dark bus chapter */
+.memory-bright {
+  background: linear-gradient(to bottom, var(--night) 0%, var(--white) 14%, var(--white) 86%, var(--night) 100%);
+  color: var(--ink);
+  padding: 12vh 0;
+  margin: 4vh 0;
+}
+
 .band--abyss {
   background: var(--abyss);
   color: var(--light);
